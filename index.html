@@ -116,6 +116,72 @@
         #gauge-tip-dot {
             transition: cx 0.85s cubic-bezier(0.22, 1, 0.36, 1), cy 0.85s cubic-bezier(0.22, 1, 0.36, 1);
         }
+
+        /* Akıcı Sekme Geçiş Animasyonu */
+        @keyframes tabEnter {
+            0% {
+                opacity: 0;
+                transform: translateY(10px) scale(0.99);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        .tab-animate-in {
+            animation: tabEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Modal Açılış Animasyonları */
+        @keyframes modalBackdropFade {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes modalSheetSlideUp {
+            0% {
+                opacity: 0;
+                transform: translateY(24px) scale(0.97);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        .modal-backdrop-anim {
+            animation: modalBackdropFade 0.22s ease-out forwards;
+        }
+        .modal-panel-anim {
+            animation: modalSheetSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Toast Bildirim Giriş Animasyonu */
+        @keyframes toastDrop {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -14px) scale(0.95);
+            }
+            100% {
+                opacity: 1;
+                transform: translate(-50%, 0) scale(1);
+            }
+        }
+        .toast-anim {
+            animation: toastDrop 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Dokunsal Buton ve Kart Tıklama Hissi */
+        button, [onclick] {
+            transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, opacity 0.18s ease;
+        }
+        button:active, [onclick]:active {
+            transform: scale(0.96);
+        }
+        .nav-btn[data-tab="add"]:active > div {
+            transform: scale(0.91) rotate(90deg);
+        }
+        .nav-btn[data-tab="add"] > div {
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
     </style>
 </head>
 <body class="bg-slate-100 text-slate-900 dark:bg-cockpit-950 dark:text-slate-100 min-h-screen flex justify-center selection:bg-emerald-500 selection:text-white transition-colors duration-200">
@@ -805,8 +871,8 @@
         </nav>
 
         <!-- MODAL 1: HIZLI ARAÇ DEĞİŞTİRME PENCERESİ -->
-        <div id="car-selector-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden items-end sm:items-center justify-center p-4">
-            <div class="bg-white dark:bg-cockpit-900 border border-slate-200 dark:border-white/[0.08] rounded-3xl w-full max-w-[440px] p-4 space-y-3 shadow-2xl">
+        <div id="car-selector-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden items-end sm:items-center justify-center p-4 modal-backdrop-anim">
+            <div class="bg-white dark:bg-cockpit-900 border border-slate-200 dark:border-white/[0.08] rounded-3xl w-full max-w-[440px] p-4 space-y-3 shadow-2xl modal-panel-anim">
                 <div class="flex items-center justify-between border-b border-slate-200/80 dark:border-white/[0.07] pb-2.5">
                     <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Aktif Aracı Seç</h3>
                     <button onclick="closeCarSelectorModal()" class="p-1.5 text-slate-400 hover:text-slate-900 dark:hover:text-white rounded-xl bg-slate-100 dark:bg-white/[0.05]">
@@ -821,8 +887,8 @@
         </div>
 
         <!-- MODAL 2: ÖZET EKRANI ÖZELLEŞTİRME PENCERESİ -->
-        <div id="customize-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden items-end sm:items-center justify-center p-4">
-            <div class="bg-white dark:bg-cockpit-900 border border-slate-200 dark:border-white/[0.08] rounded-3xl w-full max-w-[440px] p-4 space-y-3.5 shadow-2xl">
+        <div id="customize-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden items-end sm:items-center justify-center p-4 modal-backdrop-anim">
+            <div class="bg-white dark:bg-cockpit-900 border border-slate-200 dark:border-white/[0.08] rounded-3xl w-full max-w-[440px] p-4 space-y-3.5 shadow-2xl modal-panel-anim">
                 <div class="flex items-center justify-between border-b border-slate-200/80 dark:border-white/[0.07] pb-2.5">
                     <div>
                         <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Özet Ekranını Özelleştir</h3>
@@ -840,8 +906,8 @@
         </div>
 
         <!-- MODAL 3: YENİ ARAÇ EKLEME PENCERESİ (AKILLI SEÇİM + NADİR/MANUEL + POPÜLER KATALOG) -->
-        <div id="new-car-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden items-end sm:items-center justify-center p-4">
-            <div class="bg-white dark:bg-cockpit-900 border border-slate-200 dark:border-white/[0.08] rounded-3xl w-full max-w-[440px] p-4 space-y-3.5 shadow-2xl max-h-[88vh] overflow-y-auto">
+        <div id="new-car-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden items-end sm:items-center justify-center p-4 modal-backdrop-anim">
+            <div class="bg-white dark:bg-cockpit-900 border border-slate-200 dark:border-white/[0.08] rounded-3xl w-full max-w-[440px] p-4 space-y-3.5 shadow-2xl max-h-[88vh] overflow-y-auto modal-panel-anim">
                 <div class="flex items-center justify-between border-b border-slate-200/80 dark:border-white/[0.07] pb-2.5">
                     <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Garaja Araç Ekle</h3>
                     <button onclick="closeNewCarModal()" class="p-1.5 text-slate-400 hover:text-slate-900 dark:hover:text-white rounded-xl bg-slate-100 dark:bg-white/[0.05]">
@@ -1010,8 +1076,8 @@
         </div>
 
         <!-- MODAL 4: ARAÇ FABRİKA VERİSİNİ DÜZELT / KALİBRE ET PENCERESİ -->
-        <div id="edit-specs-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden items-end sm:items-center justify-center p-4">
-            <div class="bg-white dark:bg-cockpit-900 border border-slate-200 dark:border-white/[0.08] rounded-3xl w-full max-w-[440px] p-4 space-y-3.5 shadow-2xl">
+        <div id="edit-specs-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden items-end sm:items-center justify-center p-4 modal-backdrop-anim">
+            <div class="bg-white dark:bg-cockpit-900 border border-slate-200 dark:border-white/[0.08] rounded-3xl w-full max-w-[440px] p-4 space-y-3.5 shadow-2xl modal-panel-anim">
                 <div class="flex items-center justify-between border-b border-slate-200/80 dark:border-white/[0.07] pb-2.5">
                     <div>
                         <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Katalog Verisini Düzelt</h3>
@@ -1592,20 +1658,28 @@
         }
 
         function switchTab(tabName) {
-            document.querySelectorAll('.tab-content').forEach(sec => sec.classList.add('hidden'));
+            document.querySelectorAll('.tab-content').forEach(sec => {
+                sec.classList.add('hidden');
+                sec.classList.remove('tab-animate-in');
+            });
             const activeSec = document.getElementById(`tab-${tabName}`);
-            if (activeSec) activeSec.classList.remove('hidden');
+            if (activeSec) {
+                activeSec.classList.remove('hidden');
+                void activeSec.offsetWidth;
+                activeSec.classList.add('tab-animate-in');
+            }
 
             document.querySelectorAll('.nav-btn').forEach(btn => {
                 const t = btn.dataset.tab;
                 if (t === 'add') return;
                 if (t === tabName) {
-                    btn.className = 'nav-btn flex flex-col items-center gap-0.5 py-1 px-2.5 text-emerald-500 dark:text-emerald-400 transition';
+                    btn.className = 'nav-btn flex flex-col items-center gap-0.5 py-1 px-2.5 text-emerald-500 dark:text-emerald-400 scale-105 transition';
                 } else {
                     btn.className = 'nav-btn flex flex-col items-center gap-0.5 py-1 px-2.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition';
                 }
             });
 
+            if (tabName === 'dashboard') renderDashboard();
             if (tabName === 'add') prepareAddFormForActiveCar();
             if (tabName === 'details') renderDetails();
             if (tabName === 'community') renderCommunity();
@@ -1614,6 +1688,26 @@
                 renderHistory();
             }
             lucide.createIcons();
+        }
+
+        function animateValue(el, targetValue, decimals = 1, suffix = '', duration = 520) {
+            if (!el) return;
+            const startTime = performance.now();
+            const startVal = 0;
+            function step(now) {
+                const progress = Math.min(1, (now - startTime) / duration);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                const current = startVal + (targetValue - startVal) * eased;
+                if (decimals === 0) {
+                    el.textContent = `${Math.round(current).toLocaleString('tr-TR')}${suffix}`;
+                } else {
+                    el.textContent = `${current.toFixed(decimals)}${suffix}`;
+                }
+                if (progress < 1) {
+                    requestAnimationFrame(step);
+                }
+            }
+            requestAnimationFrame(step);
         }
 
         function showToast(message, isError = false) {
@@ -1634,7 +1728,9 @@
                 icon.className = 'w-4 h-4 text-emerald-400 shrink-0';
             }
             lucide.createIcons();
-            box.classList.remove('hidden');
+            box.classList.remove('hidden', 'toast-anim');
+            void box.offsetWidth;
+            box.classList.add('toast-anim');
             clearTimeout(window.__toastTimer);
             window.__toastTimer = setTimeout(() => box.classList.add('hidden'), 3200);
         }
@@ -1740,11 +1836,11 @@
 
             document.getElementById('hero-date-text').textContent = formatDateTR(latest.date);
             document.getElementById('hero-car-silhouette').innerHTML = getCarSilhouetteSvg(car.model);
-            document.getElementById('metric-avg-lt').textContent = latestLt.toFixed(1);
+            animateValue(document.getElementById('metric-avg-lt'), latestLt, 1);
             document.getElementById('gauge-factory-hint').textContent = `Fabrika Hedefi: ${targetCombined.toFixed(1)} Lt`;
-            document.getElementById('metric-cost-km').textContent = latestCostKm.toFixed(2);
-            document.getElementById('hero-trip-km').textContent = `${latest.tripKm} km`;
-            document.getElementById('hero-liters-tl').textContent = `${latest.liters.toFixed(1)} Lt`;
+            animateValue(document.getElementById('metric-cost-km'), latestCostKm, 2);
+            animateValue(document.getElementById('hero-trip-km'), latest.tripKm, 0, ' km');
+            animateValue(document.getElementById('hero-liters-tl'), latest.liters, 1, ' Lt');
 
             // Önceki aynı yakıt dolumuna göre değişim rozeti
             const sameFuelPrev = entries.slice(0, -1).reverse().find(e => e.fuelType === latest.fuelType);
@@ -1797,9 +1893,9 @@
             const genAvg = totalKm > 0 ? (totalLiters / totalKm) * 100 : 0;
 
             document.getElementById('gen-fillup-count').textContent = `${entries.length} dolum`;
-            document.getElementById('gen-avg-lt').textContent = `${genAvg.toFixed(1)} Lt`;
-            document.getElementById('gen-total-km').textContent = `${totalKm.toLocaleString('tr-TR')} km`;
-            document.getElementById('gen-total-tl').textContent = `${Math.round(totalTL).toLocaleString('tr-TR')} ₺`;
+            animateValue(document.getElementById('gen-avg-lt'), genAvg, 1, ' Lt');
+            animateValue(document.getElementById('gen-total-km'), totalKm, 0, ' km');
+            animateValue(document.getElementById('gen-total-tl'), Math.round(totalTL), 0, ' ₺');
 
             // Fabrika Kıyaslama Özeti
             const mainEntries = entries.filter(e => e.fuelType === mainFuel);
