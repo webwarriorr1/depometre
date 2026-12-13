@@ -131,23 +131,23 @@
         </div>
 
         <!-- ÜST HEADER -->
-        <header class="sticky top-0 z-30 bg-slate-50/90 dark:bg-cockpit-950/90 backdrop-blur-xl border-b border-slate-200/80 dark:border-white/[0.06] px-4 py-3 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2.5 min-w-0">
+        <header class="sticky top-0 z-30 bg-slate-50/90 dark:bg-cockpit-950/90 backdrop-blur-xl border-b border-slate-200/80 dark:border-white/[0.06] px-3.5 py-3 flex items-center justify-between gap-1.5">
+            <div class="flex items-center gap-2 min-w-0 flex-1">
                 <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center shadow-md shadow-emerald-500/20 shrink-0">
                     <i data-lucide="fuel" class="w-5 h-5 text-slate-950 stroke-[2.5]"></i>
                 </div>
-                <div class="min-w-0">
+                <div class="min-w-0 flex-1">
                     <div class="flex items-center gap-1.5">
-                        <span class="font-black text-lg tracking-tight text-slate-900 dark:text-white">DepoMetre</span>
-                        <button id="lang-toggle-btn" onclick="toggleLanguage()" title="Dil Değiştir / Switch Language" class="text-xs font-extrabold px-2 py-0.5 rounded-md bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25">TR</button>
+                        <span class="font-black text-base sm:text-lg tracking-tight text-slate-900 dark:text-white">DepoMetre</span>
+                        <button id="lang-toggle-btn" onclick="toggleLanguage()" title="Dil Değiştir / Switch Language" class="text-xs font-extrabold px-1.5 py-0.5 rounded-md bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25">TR</button>
                     </div>
-                    <p id="header-subtitle" class="text-xs text-slate-500 dark:text-slate-400 truncate">Akaryakıt & Tüketim Takibi</p>
+                    <p id="header-subtitle" class="text-[11px] sm:text-xs leading-tight text-slate-500 dark:text-slate-400 whitespace-nowrap">Akaryakıt & Tüketim Takibi</p>
                 </div>
             </div>
 
             <div class="flex items-center gap-1.5 shrink-0">
-                <button onclick="openCarSelectorModal()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white dark:bg-cockpit-900 border border-slate-200 dark:border-white/[0.08] text-xs font-bold text-slate-800 dark:text-slate-100 max-w-[165px]">
-                    <i data-lucide="car-front" class="w-4 h-4 text-emerald-500 shrink-0"></i>
+                <button onclick="openCarSelectorModal()" class="flex items-center gap-1 px-2.5 py-2 rounded-xl bg-white dark:bg-cockpit-900 border border-slate-200 dark:border-white/[0.08] text-xs font-bold text-slate-800 dark:text-slate-100 max-w-[132px] sm:max-w-[165px]">
+                    <i data-lucide="car-front" class="w-3.5 h-3.5 text-emerald-500 shrink-0"></i>
                     <span id="header-car-name" class="truncate">Fiat Egea 1.4</span>
                     <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
                 </button>
@@ -208,19 +208,19 @@
                     <!-- 3 Alt Metrik -->
                     <div class="grid grid-cols-3 gap-2 pt-3 border-t border-slate-200/70 dark:border-white/[0.06] text-center">
                         <div class="bg-slate-100/80 dark:bg-white/[0.03] rounded-2xl p-2.5 relative">
-                            <button type="button" onclick="openMetricInfo('cost_per_km')" aria-label="Bilgi" class="absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-slate-200/90 dark:bg-white/[0.08] text-[10px] font-black text-slate-500 dark:text-slate-300 flex items-center justify-center">i</button>
-                            <p id="lbl-cost-km" class="text-xs font-semibold text-slate-500 dark:text-slate-400 pr-2">KM Maliyeti</p>
-                            <p id="hero-cost-km" class="text-base font-black text-emerald-600 dark:text-emerald-400 mt-0.5">-- ₺</p>
+                            <button type="button" onclick="openMetricInfo('cost_per_km')" aria-label="Bilgi" class="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-slate-200/90 dark:bg-white/[0.08] text-xs font-black text-slate-500 dark:text-slate-300 flex items-center justify-center">i</button>
+                            <p id="lbl-cost-km" class="text-xs font-bold text-slate-500 dark:text-slate-400 pr-3">KM Maliyeti</p>
+                            <p id="hero-cost-km" class="text-lg font-black text-emerald-600 dark:text-emerald-400 mt-0.5">-- ₺</p>
                         </div>
                         <div class="bg-slate-100/80 dark:bg-white/[0.03] rounded-2xl p-2.5 relative">
-                            <button type="button" onclick="openMetricInfo('total_km')" aria-label="Bilgi" class="absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-slate-200/90 dark:bg-white/[0.08] text-[10px] font-black text-slate-500 dark:text-slate-300 flex items-center justify-center">i</button>
-                            <p id="lbl-total-km" class="text-xs font-semibold text-slate-500 dark:text-slate-400 pr-2">Toplam Yol</p>
-                            <p id="hero-total-km" class="text-base font-black text-slate-900 dark:text-white mt-0.5">0 km</p>
+                            <button type="button" onclick="openMetricInfo('total_km')" aria-label="Bilgi" class="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-slate-200/90 dark:bg-white/[0.08] text-xs font-black text-slate-500 dark:text-slate-300 flex items-center justify-center">i</button>
+                            <p id="lbl-total-km" class="text-xs font-bold text-slate-500 dark:text-slate-400 pr-3">Toplam Yol</p>
+                            <p id="hero-total-km" class="text-lg font-black text-slate-900 dark:text-white mt-0.5">0 km</p>
                         </div>
                         <div class="bg-slate-100/80 dark:bg-white/[0.03] rounded-2xl p-2.5 relative">
-                            <button type="button" onclick="openMetricInfo('total_lt')" aria-label="Bilgi" class="absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-slate-200/90 dark:bg-white/[0.08] text-[10px] font-black text-slate-500 dark:text-slate-300 flex items-center justify-center">i</button>
-                            <p id="lbl-total-lt" class="text-xs font-semibold text-slate-500 dark:text-slate-400 pr-2">Toplam Yakıt</p>
-                            <p id="hero-total-lt" class="text-base font-black text-slate-900 dark:text-white mt-0.5">0 Lt</p>
+                            <button type="button" onclick="openMetricInfo('total_lt')" aria-label="Bilgi" class="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-slate-200/90 dark:bg-white/[0.08] text-xs font-black text-slate-500 dark:text-slate-300 flex items-center justify-center">i</button>
+                            <p id="lbl-total-lt" class="text-xs font-bold text-slate-500 dark:text-slate-400 pr-3">Toplam Yakıt</p>
+                            <p id="hero-total-lt" class="text-lg font-black text-slate-900 dark:text-white mt-0.5">0 Lt</p>
                         </div>
                     </div>
                 </div>
@@ -272,7 +272,7 @@
                     <div class="flex items-center justify-between mb-3">
                         <div class="flex items-center gap-1.5">
                             <span id="details-trend-title" class="text-sm font-bold text-slate-500 dark:text-slate-400">Son Dolumlar Trendi</span>
-                            <button type="button" onclick="openMetricInfo('trend_chart')" aria-label="Bilgi" class="w-5 h-5 rounded-full bg-slate-200/80 dark:bg-white/[0.08] text-[11px] font-black text-slate-500 dark:text-slate-300 flex items-center justify-center">i</button>
+                            <button type="button" onclick="openMetricInfo('trend_chart')" aria-label="Bilgi" class="w-5 h-5 rounded-full bg-slate-200/80 dark:bg-white/[0.08] text-xs font-black text-slate-500 dark:text-slate-300 flex items-center justify-center">i</button>
                         </div>
                         <span id="chart-avg-tag" class="text-sm font-extrabold text-emerald-500">Ort: --</span>
                     </div>
@@ -390,12 +390,33 @@
                     <p id="community-subtitle" class="text-sm text-slate-500 dark:text-slate-400">Aynı motorlu araç sahipleriyle gerçek tüketim kıyaslaması</p>
                 </div>
 
-                <div class="premium-card rounded-3xl p-5 space-y-4">
+                <!-- Katılım Kapalıyken Gösterilen Bilgilendirme & Onay Kartı -->
+                <div id="community-optin-card" class="premium-card rounded-3xl p-6 text-center space-y-4">
+                    <div class="w-12 h-12 rounded-2xl bg-sky-500/15 text-sky-500 flex items-center justify-center mx-auto">
+                        <i data-lucide="shield-check" class="w-6 h-6"></i>
+                    </div>
+                    <div class="space-y-1.5">
+                        <h3 id="comm-optin-title" class="text-lg font-black text-slate-900 dark:text-white">Topluluk Kıyaslaması Nasıl Çalışır?</h3>
+                        <p id="comm-optin-desc" class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+                            Bu sekmede aracınla aynı marka, model ve motora sahip diğer sürücülerin gerçek yol tüketim ortalamalarını görebilir ve kendi tüketiminle kıyaslayabilirsin. Gizliliğin için veri paylaşımı varsayılan olarak kapalıdır; katılmak istersen aşağıdaki onayı açabilirsin.
+                        </p>
+                    </div>
+                    <label class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-slate-100 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/[0.08] text-left cursor-pointer">
+                        <div class="min-w-0">
+                            <p id="comm-optin-lbl" class="text-sm font-extrabold text-slate-900 dark:text-white">Anonim Veri Katkısını Aç</p>
+                            <p id="comm-optin-sub" class="text-xs text-slate-500">Yalnızca araç modeli ve ortalama tüketim anonim paylaşılır</p>
+                        </div>
+                        <input type="checkbox" id="anonymous-share-optin" onchange="setAnonymousShare(this.checked)" class="w-5 h-5 accent-emerald-500 shrink-0">
+                    </label>
+                </div>
+
+                <!-- Katılım Açıldıktan Sonra Gösterilen Kıyaslama Kartı -->
+                <div id="community-benchmark-card" class="hidden premium-card rounded-3xl p-5 space-y-4">
                     <div class="flex items-center justify-between gap-2">
                         <div class="min-w-0">
                             <div class="flex items-center gap-1.5">
                                 <span id="comm-ref-label" class="text-xs font-extrabold text-emerald-500 uppercase tracking-wider">Aktif Araç Referansı</span>
-                                <button type="button" onclick="openMetricInfo('community_benchmark')" aria-label="Bilgi" class="w-5 h-5 rounded-full bg-slate-200/80 dark:bg-white/[0.08] text-[11px] font-black text-slate-500 dark:text-slate-300 flex items-center justify-center">i</button>
+                                <button type="button" onclick="openMetricInfo('community_benchmark')" aria-label="Bilgi" class="w-5 h-5 rounded-full bg-slate-200/80 dark:bg-white/[0.08] text-xs font-black text-slate-500 dark:text-slate-300 flex items-center justify-center">i</button>
                             </div>
                             <h3 id="community-car-title" class="text-base font-black text-slate-900 dark:text-white mt-0.5 truncate">Fiat Egea 1.4 Fire (LPG)</h3>
                         </div>
@@ -404,28 +425,28 @@
 
                     <div class="grid grid-cols-3 gap-2 text-center">
                         <div class="bg-slate-100/90 dark:bg-white/[0.03] rounded-2xl p-3 relative">
-                            <button type="button" onclick="openMetricInfo('avg_consumption')" aria-label="Bilgi" class="absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-slate-200/90 dark:bg-white/[0.08] text-[10px] font-black text-slate-500 dark:text-slate-300 flex items-center justify-center">i</button>
-                            <p id="comm-lbl-user" class="text-xs font-semibold text-slate-500">Senin Ort.</p>
-                            <p id="comm-user-avg" class="text-base font-black text-slate-900 dark:text-white mt-1">--</p>
+                            <button type="button" onclick="openMetricInfo('avg_consumption')" aria-label="Bilgi" class="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-slate-200/90 dark:bg-white/[0.08] text-xs font-black text-slate-500 dark:text-slate-300 flex items-center justify-center">i</button>
+                            <p id="comm-lbl-user" class="text-xs font-bold text-slate-500 pr-3">Senin Ort.</p>
+                            <p id="comm-user-avg" class="text-lg font-black text-slate-900 dark:text-white mt-1">--</p>
                         </div>
                         <div class="bg-slate-100/90 dark:bg-white/[0.03] rounded-2xl p-3 relative">
-                            <button type="button" onclick="openMetricInfo('community_benchmark')" aria-label="Bilgi" class="absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-slate-200/90 dark:bg-white/[0.08] text-[10px] font-black text-slate-500 dark:text-slate-300 flex items-center justify-center">i</button>
-                            <p id="comm-lbl-crowd" class="text-xs font-semibold text-slate-500">Topluluk</p>
-                            <p id="comm-crowd-avg" class="text-base font-black text-sky-500 mt-1">--</p>
+                            <button type="button" onclick="openMetricInfo('community_benchmark')" aria-label="Bilgi" class="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-slate-200/90 dark:bg-white/[0.08] text-xs font-black text-slate-500 dark:text-slate-300 flex items-center justify-center">i</button>
+                            <p id="comm-lbl-crowd" class="text-xs font-bold text-slate-500 pr-3">Topluluk</p>
+                            <p id="comm-crowd-avg" class="text-lg font-black text-sky-500 mt-1">--</p>
                         </div>
                         <div class="bg-slate-100/90 dark:bg-white/[0.03] rounded-2xl p-3 relative">
-                            <button type="button" onclick="openMetricInfo('factory_ref')" aria-label="Bilgi" class="absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-slate-200/90 dark:bg-white/[0.08] text-[10px] font-black text-slate-500 dark:text-slate-300 flex items-center justify-center">i</button>
-                            <p id="comm-lbl-factory" class="text-xs font-semibold text-slate-500">Fabrika</p>
-                            <p id="comm-factory-avg" class="text-base font-black text-amber-500 mt-1">--</p>
+                            <button type="button" onclick="openMetricInfo('factory_ref')" aria-label="Bilgi" class="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-slate-200/90 dark:bg-white/[0.08] text-xs font-black text-slate-500 dark:text-slate-300 flex items-center justify-center">i</button>
+                            <p id="comm-lbl-factory" class="text-xs font-bold text-slate-500 pr-3">Fabrika</p>
+                            <p id="comm-factory-avg" class="text-lg font-black text-amber-500 mt-1">--</p>
                         </div>
                     </div>
 
                     <div class="pt-3 border-t border-slate-200/70 dark:border-white/[0.06] flex items-center justify-between">
                         <div>
                             <p id="comm-share-title" class="text-sm font-bold text-slate-900 dark:text-white">Anonim Veri Katkısı</p>
-                            <p id="comm-share-desc" class="text-xs text-slate-500">Ortalama tüketimin topluluk havuzunu iyileştirir</p>
+                            <p id="comm-share-desc" class="text-xs text-slate-500">Kapatırsanız veri paylaşımı durur</p>
                         </div>
-                        <input type="checkbox" id="anonymous-share-toggle" checked onchange="toggleAnonymousShare()" class="w-5 h-5 accent-emerald-500">
+                        <input type="checkbox" id="anonymous-share-toggle" onchange="setAnonymousShare(this.checked)" class="w-5 h-5 accent-emerald-500">
                     </div>
                 </div>
             </section>
@@ -551,6 +572,13 @@
                         </div>
                     </div>
                     <div id="smart-specs-preview" class="bg-emerald-500/10 border border-emerald-500/25 rounded-2xl p-3 space-y-2.5"></div>
+                    <label id="smart-lpg-toggle-box" class="hidden items-center justify-between gap-2.5 p-3 rounded-2xl bg-amber-500/10 border border-amber-500/25 cursor-pointer">
+                        <div class="min-w-0">
+                            <p id="lbl-smart-has-lpg" class="text-sm font-extrabold text-amber-600 dark:text-amber-400">Aracımda LPG var</p>
+                            <p id="desc-smart-has-lpg" class="text-xs text-slate-500 dark:text-slate-400">İşaretlerseniz Benzin + LPG birlikte takip edilir</p>
+                        </div>
+                        <input type="checkbox" id="smart-has-lpg" onchange="onSmartEngineChanged('smart')" class="w-5 h-5 accent-emerald-500 shrink-0">
+                    </label>
                     <div>
                         <label id="lbl-smart-nickname" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Araca Özel İsim (Opsiyonel)</label>
                         <input type="text" id="smart-nickname" maxlength="30" placeholder="Örn: Şirket Aracı, Kırmızı Egea..." class="w-full bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3 py-2.5 text-sm font-bold text-slate-900 dark:text-white">
@@ -703,6 +731,14 @@
                     </div>
 
                     <div id="onb-specs-preview" class="bg-emerald-500/10 border border-emerald-500/25 rounded-2xl p-3 space-y-2.5"></div>
+
+                    <label id="onb-lpg-toggle-box" class="hidden items-center justify-between gap-2.5 p-3 rounded-2xl bg-amber-500/10 border border-amber-500/25 cursor-pointer">
+                        <div class="min-w-0">
+                            <p id="lbl-onb-has-lpg" class="text-sm font-extrabold text-amber-600 dark:text-amber-400">Aracımda LPG var</p>
+                            <p id="desc-onb-has-lpg" class="text-xs text-slate-500 dark:text-slate-400">İşaretlerseniz Benzin + LPG birlikte takip edilir</p>
+                        </div>
+                        <input type="checkbox" id="onb-has-lpg" onchange="onSmartEngineChanged('onb')" class="w-5 h-5 accent-emerald-500 shrink-0">
+                    </label>
 
                     <div>
                         <label id="lbl-onb-nickname" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Araca Özel İsim (Opsiyonel)</label>
@@ -1292,7 +1328,7 @@
                             realBackup: parsed.realBackup || null,
                             activeCarId: parsed.activeCarId || parsed.cars[0].id,
                             activeFuel: parsed.activeFuel || parsed.cars[0].fuels[0],
-                            anonymousShare: parsed.anonymousShare !== undefined ? parsed.anonymousShare : true,
+                            anonymousShare: parsed.anonymousShare !== undefined ? !!parsed.anonymousShare : false,
                             cars: parsed.cars,
                             entries: Array.isArray(parsed.entries) ? parsed.entries : [],
                             visibleWidgets: { ...defaultWidgets, ...(parsed.visibleWidgets || {}) }
@@ -1312,7 +1348,7 @@
                 realBackup: null,
                 activeCarId: DEFAULT_BASE_CAR.id,
                 activeFuel: DEFAULT_BASE_CAR.fuels[0],
-                anonymousShare: true,
+                anonymousShare: false,
                 cars: [JSON.parse(JSON.stringify(DEFAULT_BASE_CAR))],
                 entries: [],
                 visibleWidgets: defaultWidgets
@@ -1614,16 +1650,16 @@
 
             setTxt('community-title', 'Topluluk Kıyaslaması', 'Community Benchmark');
             setTxt('community-subtitle', 'Aynı motorlu araç sahipleriyle gerçek tüketim kıyaslaması', 'Real consumption comparison with same-engine owners');
+            setTxt('comm-optin-title', 'Topluluk Kıyaslaması Nasıl Çalışır?', 'How Community Benchmark Works');
+            setTxt('comm-optin-desc', 'Bu sekmede aracınla aynı marka, model ve motora sahip diğer sürücülerin gerçek yol tüketim ortalamalarını görebilir ve kendi tüketiminle kıyaslayabilirsin. Gizliliğin için veri paylaşımı varsayılan olarak kapalıdır; katılmak istersen aşağıdaki onayı açabilirsin.', 'View real-world fuel averages from drivers with the exact same vehicle and engine. For your privacy, data sharing is off by default; enable the toggle below to join and unlock comparisons.');
+            setTxt('comm-optin-lbl', 'Anonim Veri Katkısını Aç', 'Enable Anonymous Data Contribution');
+            setTxt('comm-optin-sub', 'Yalnızca araç modeli ve ortalama tüketim anonim paylaşılır', 'Only vehicle model and average consumption are shared anonymously');
             setTxt('comm-ref-label', 'Aktif Araç Referansı', 'Active Vehicle Reference');
             setTxt('comm-lbl-user', 'Senin Ort.', 'Your Avg');
             setTxt('comm-lbl-crowd', 'Topluluk', 'Community');
             setTxt('comm-lbl-factory', 'Fabrika', 'Factory');
             setTxt('comm-share-title', 'Anonim Veri Katkısı', 'Anonymous Data Contribution');
-            setTxt('comm-share-desc', 'Ortalama tüketimin topluluk havuzunu iyileştirir', 'Your average helps improve community benchmarks');
-
-            setTxt('garage-title', 'Garajım', 'My Garage');
-            setTxt('garage-subtitle', 'Araçlarını yönet, yeni araç ekle veya geçmişini gör', 'Manage vehicles, add new cars or view history');
-            setTxt('garage-add-btn', '+ Araç Ekle', '+ Add Vehicle');
+            setTxt('comm-share-desc', 'Kapatırsanız veri paylaşımı durur', 'Turn off anytime to stop sharing');
             setTxt('garage-history-title', 'Araç Yakıt & Yol Geçmişi', 'Vehicle Fuel & Trip History');
             setTxt('garage-all-history-btn', 'Tümünü Gör →', 'View All →');
 
@@ -1705,6 +1741,10 @@
             setTxt('lbl-onb-lpg-city', 'Şehir İçi', 'City');
             setTxt('lbl-onb-lpg-combined', 'Karma', 'Combined');
             setTxt('lbl-onb-lpg-highway', 'Şehir Dışı', 'Highway');
+            setTxt('lbl-smart-has-lpg', 'Aracımda LPG var', 'My car has LPG');
+            setTxt('desc-smart-has-lpg', 'İşaretlerseniz Benzin + LPG birlikte takip edilir', 'Enable dual Petrol + LPG tracking');
+            setTxt('lbl-onb-has-lpg', 'Aracımda LPG var', 'My car has LPG');
+            setTxt('desc-onb-has-lpg', 'İşaretlerseniz Benzin + LPG birlikte takip edilir', 'Enable dual Petrol + LPG tracking');
             setTxt('lbl-onb-nickname', 'Araca Özel İsim (Opsiyonel)', 'Custom Vehicle Name (Optional)');
             setPh('onb-nickname', 'Örn: Şirket Aracı, Kırmızı Egea...', 'e.g. Company Car, Daily Driver...');
             setTxt('lbl-onb-man-nickname', 'Araca Özel İsim (Opsiyonel)', 'Custom Vehicle Name (Optional)');
@@ -2127,6 +2167,20 @@
             if (state.visibleWidgets.last_fill && entries.length > 0) {
                 const last = entries[0];
                 const lLt100 = (last.liters / last.distanceKm) * 100;
+                let prevCompareBadge = '';
+                if (entries.length >= 2) {
+                    const prev = entries[1];
+                    const pLt100 = (prev.liters / prev.distanceKm) * 100;
+                    const diffPrev = lLt100 - pLt100;
+                    const pctPrev = pLt100 > 0 ? Math.abs((diffPrev / pLt100) * 100) : 0;
+                    const isDown = diffPrev <= 0;
+                    prevCompareBadge = `
+                        <div class="flex items-center justify-between px-3 py-2 rounded-2xl ${isDown ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400' : 'bg-rose-500/10 text-rose-500'} text-xs font-extrabold">
+                            <span>${isEn ? 'vs Previous Tank:' : 'Önceki Doluma Göre:'}</span>
+                            <span>${diffPrev > 0 ? '+' : ''}${diffPrev.toFixed(1)} Lt (${isDown ? (isEn ? `%${pctPrev.toFixed(0)} less` : `%${pctPrev.toFixed(0)} daha az`) : (isEn ? `%${pctPrev.toFixed(0)} more` : `%${pctPrev.toFixed(0)} daha fazla`)})</span>
+                        </div>
+                    `;
+                }
                 cards.push(`
                     <div class="premium-card rounded-3xl p-4 space-y-2.5">
                         <div class="flex items-center justify-between">
@@ -2136,7 +2190,7 @@
                             </div>
                             <span class="text-xs font-bold text-slate-400">${last.date}</span>
                         </div>
-                        <div class="grid grid-cols-3 gap-2 text-center pt-1">
+                        <div class="grid grid-cols-3 gap-2 text-center pt-0.5">
                             <div class="bg-slate-100 dark:bg-white/[0.03] rounded-2xl p-2.5">
                                 <p class="text-xs text-slate-500">${isEn ? 'Consumption' : 'Tüketim'}</p>
                                 <p class="text-base font-black text-emerald-500">${lLt100.toFixed(1)} Lt</p>
@@ -2150,6 +2204,7 @@
                                 <p class="text-base font-black text-slate-900 dark:text-white">${Number(last.totalTl).toFixed(0)} ₺</p>
                             </div>
                         </div>
+                        ${prevCompareBadge}
                     </div>
                 `);
             }
@@ -2159,7 +2214,7 @@
                     <div class="premium-card rounded-3xl p-4 space-y-2.5">
                         <div class="flex items-center justify-between">
                             <div class="flex items-center gap-1.5">
-                                <span class="text-sm font-extrabold text-slate-900 dark:text-white">${isEn ? `Factory Reference (${fName})` : `Fabrika Referans Verisi (${fName})`}</span>
+                                <span class="text-sm font-extrabold text-slate-900 dark:text-white">${isEn ? `Factory Reference (${fName})` : `Fabrika Verisi (${fName})`}</span>
                                 <button type="button" onclick="openMetricInfo('factory_ref')" aria-label="Bilgi" class="w-5 h-5 rounded-full bg-slate-200/80 dark:bg-white/[0.08] text-[11px] font-black text-slate-500 dark:text-slate-300 flex items-center justify-center">i</button>
                             </div>
                             <button onclick="openEditSpecsModal('${car.id}')" class="text-xs font-bold text-emerald-500 hover:underline">${isEn ? 'Edit' : 'Düzenle'}</button>
@@ -2183,18 +2238,27 @@
             }
 
             if (state.visibleWidgets.general_stats && entries.length > 0) {
+                let prevTankText = '';
+                if (entries.length >= 2) {
+                    const lastLt = (entries[0].liters / entries[0].distanceKm) * 100;
+                    const prevLt = (entries[1].liters / entries[1].distanceKm) * 100;
+                    const d = lastLt - prevLt;
+                    prevTankText = isEn
+                        ? ` • vs Last Tank: ${d > 0 ? '+' : ''}${d.toFixed(1)} Lt`
+                        : ` • Önceki Doluma Göre: ${d > 0 ? '+' : ''}${d.toFixed(1)} Lt`;
+                }
                 cards.push(`
-                    <div class="premium-card rounded-3xl p-4 flex items-center justify-between">
-                        <div>
+                    <div class="premium-card rounded-3xl p-4 flex items-center justify-between gap-2">
+                        <div class="min-w-0">
                             <div class="flex items-center gap-1.5">
                                 <p class="text-sm font-extrabold text-slate-900 dark:text-white">${isEn ? 'General Statistics' : 'Genel İstatistikler'}</p>
                                 <button type="button" onclick="openMetricInfo('general_stats')" aria-label="Bilgi" class="w-5 h-5 rounded-full bg-slate-200/80 dark:bg-white/[0.08] text-[11px] font-black text-slate-500 dark:text-slate-300 flex items-center justify-center">i</button>
                             </div>
-                            <p class="text-xs text-slate-500">${isEn ? `${m.count} refuels recorded` : `${m.count} dolum kaydı`}</p>
+                            <p class="text-xs text-slate-500 truncate">${isEn ? `${m.count} refuels` : `${m.count} dolum`}${prevTankText}</p>
                         </div>
-                        <div class="text-right">
+                        <div class="text-right shrink-0">
                             <p class="text-base font-black text-slate-900 dark:text-white">${m.totalTl.toLocaleString('tr-TR', { maximumFractionDigits: 0 })} ₺</p>
-                            <p class="text-xs text-slate-500">${isEn ? 'Total Fuel Expense' : 'Toplam Yakıt Harcaması'}</p>
+                            <p class="text-xs text-slate-500">${isEn ? 'Total Spent' : 'Toplam Tutar'}</p>
                         </div>
                     </div>
                 `);
@@ -2202,6 +2266,9 @@
 
             if (state.visibleWidgets.community_card && spec) {
                 const crowdAvg = Number((spec.combined * 1.04).toFixed(1));
+                const subCommText = state.anonymousShare
+                    ? (isEn ? `Crowd Avg: ${crowdAvg} Lt/100km` : `Topluluk Ort: ${crowdAvg} Lt/100km`)
+                    : (isEn ? 'Enable anonymous contribution to compare' : 'Kıyaslamak için anonim katkıyı açın');
                 cards.push(`
                     <div onclick="switchTab('community')" class="premium-card rounded-3xl p-4 flex items-center justify-between cursor-pointer pressable">
                         <div>
@@ -2209,7 +2276,7 @@
                                 <p class="text-sm font-extrabold text-slate-900 dark:text-white">${isEn ? 'Community Benchmark' : 'Topluluk Kıyaslaması'}</p>
                                 <button type="button" onclick="event.stopPropagation(); openMetricInfo('community_benchmark');" aria-label="Bilgi" class="w-5 h-5 rounded-full bg-slate-200/80 dark:bg-white/[0.08] text-[11px] font-black text-slate-500 dark:text-slate-300 flex items-center justify-center">i</button>
                             </div>
-                            <p class="text-xs text-slate-500">${isEn ? `Crowd Avg: ${crowdAvg} Lt/100km` : `Topluluk Ort: ${crowdAvg} Lt/100km`}</p>
+                            <p class="text-xs text-slate-500">${subCommText}</p>
                         </div>
                         <span class="text-xs font-extrabold text-sky-500">${isEn ? 'Details →' : 'Detay →'}</span>
                     </div>
@@ -2311,14 +2378,14 @@
                             <div class="flex-1 flex flex-col items-center justify-end h-full gap-1">
                                 <span class="text-xs font-extrabold text-slate-600 dark:text-slate-300">${v.toFixed(chartMode === 'lt' ? 1 : 2)}</span>
                                 <div class="w-full max-w-[28px] rounded-t-xl bg-gradient-to-t from-emerald-500 to-sky-400 transition-all" style="height:${pct}%"></div>
-                                <span class="text-[11px] font-semibold text-slate-400">${(e.date || '').slice(5)}</span>
+                                <span class="text-xs font-semibold text-slate-400">${(e.date || '').slice(5)}</span>
                             </div>
                         `;
                     }).join('');
                 }
             }
 
-            // Derin Analiz & Kıyaslama Kartları (Fabrika Kıyaslaması, Önceki Dolum Farkı, Sürüş Koşulu Dağılımı, Rekorlar)
+            // Sadeleştirilmiş ve Net Kıyaslama Kartları
             const analyticsBox = document.getElementById('details-analytics-container');
             if (analyticsBox) {
                 if (entries.length === 0) {
@@ -2329,170 +2396,118 @@
                         : (car.specs[state.activeFuel] ? state.activeFuel : car.fuels[0]);
                     const spec = car.specs[activeRefFuel] || Object.values(car.specs)[0];
 
-                    // 1. Önceki Doluma Göre Değişim (Delta)
                     const latest = entries[0];
                     const latestLt = (latest.liters / latest.distanceKm) * 100;
-                    const latestTlKm = latest.totalTl / latest.distanceKm;
-                    let deltaHtml = '';
+                    const userAvg = m.avgLt || latestLt;
+                    const factoryDiff = userAvg - spec.combined;
+
+                    // Bir Önceki Depo Dolumu ile Kıyaslama
+                    let prevBoxHtml = '';
                     if (entries.length >= 2) {
                         const prev = entries[1];
                         const prevLt = (prev.liters / prev.distanceKm) * 100;
                         const diffLt = latestLt - prevLt;
-                        const pctDiff = prevLt > 0 ? (diffLt / prevLt) * 100 : 0;
+                        const pctDiff = prevLt > 0 ? Math.abs((diffLt / prevLt) * 100) : 0;
                         const isBetter = diffLt <= 0;
-                        deltaHtml = `
-                            <div class="bg-slate-100/90 dark:bg-white/[0.03] rounded-2xl p-3">
-                                <p class="text-xs font-semibold text-slate-500">${isEn ? 'vs Previous Fill' : 'Önceki Doluma Göre'}</p>
-                                <p class="text-base font-black ${isBetter ? 'text-emerald-500' : 'text-rose-500'} mt-0.5">
-                                    ${diffLt > 0 ? '+' : ''}${diffLt.toFixed(1)} Lt <span class="text-xs font-bold">(${pctDiff > 0 ? '+' : ''}${pctDiff.toFixed(0)}%)</span>
+                        prevBoxHtml = `
+                            <div class="bg-slate-100/90 dark:bg-white/[0.03] rounded-2xl p-3.5 text-center">
+                                <p class="text-xs font-semibold text-slate-500">${isEn ? 'vs Previous Tank' : 'Önceki Doluma Göre'}</p>
+                                <p class="text-lg font-black ${isBetter ? 'text-emerald-500' : 'text-rose-500'} mt-1">
+                                    ${diffLt > 0 ? '+' : ''}${diffLt.toFixed(1)} Lt
                                 </p>
-                                <p class="text-[11px] text-slate-400 mt-0.5">${isBetter ? (isEn ? 'Improved efficiency' : 'Tüketim düştü') : (isEn ? 'Higher consumption' : 'Tüketim arttı')}</p>
+                                <p class="text-xs font-bold ${isBetter ? 'text-emerald-500' : 'text-rose-500'} mt-0.5">
+                                    ${isBetter ? (isEn ? `%${pctDiff.toFixed(0)} less` : `%${pctDiff.toFixed(0)} daha az`) : (isEn ? `%${pctDiff.toFixed(0)} more` : `%${pctDiff.toFixed(0)} daha fazla`)}
+                                </p>
                             </div>
                         `;
                     } else {
-                        deltaHtml = `
-                            <div class="bg-slate-100/90 dark:bg-white/[0.03] rounded-2xl p-3">
-                                <p class="text-xs font-semibold text-slate-500">${isEn ? 'Latest Fill' : 'Son Dolum Değeri'}</p>
-                                <p class="text-base font-black text-slate-900 dark:text-white mt-0.5">${latestLt.toFixed(1)} Lt/100km</p>
-                                <p class="text-[11px] text-slate-400 mt-0.5">${latestTlKm.toFixed(2)} ₺/km</p>
+                        prevBoxHtml = `
+                            <div class="bg-slate-100/90 dark:bg-white/[0.03] rounded-2xl p-3.5 text-center">
+                                <p class="text-xs font-semibold text-slate-500">${isEn ? 'vs Previous Tank' : 'Önceki Doluma Göre'}</p>
+                                <p class="text-base font-black text-slate-400 mt-1">--</p>
+                                <p class="text-xs text-slate-400 mt-0.5">${isEn ? 'Needs 2nd fill' : '2. dolumda açılır'}</p>
                             </div>
                         `;
                     }
 
-                    // 2. Fabrika Verisi ile Kıyaslama Barları
-                    const userAvg = m.avgLt || latestLt;
-                    const factoryDiff = userAvg - spec.combined;
-                    const maxScale = Math.max(userAvg, spec.city, spec.combined, 1) * 1.15;
-                    const userPct = Math.min(Math.round((userAvg / maxScale) * 100), 100);
-                    const facPct = Math.min(Math.round((spec.combined / maxScale) * 100), 100);
-                    const cityPct = Math.min(Math.round((spec.city / maxScale) * 100), 100);
-
-                    // 3. En İyi / En Yüksek Tüketim & Pompa Birim Fiyat Ortalaması
                     const consumptions = entries.map(e => (e.liters / e.distanceKm) * 100);
                     const bestLt = Math.min(...consumptions);
                     const worstLt = Math.max(...consumptions);
                     const avgUnitPrice = entries.reduce((s, e) => s + Number(e.unitPrice || 0), 0) / entries.length;
-                    const latestUnitPrice = Number(latest.unitPrice || 0);
 
-                    // 4. Kullanım Koşulu Dağılımı (Şehir İçi / Karma / Şehir Dışı)
                     const condKeys = [
-                        { key: 'city', tr: 'Şehir İçi', en: 'City', color: 'bg-amber-500' },
-                        { key: 'combined', tr: 'Karma Sürüş', en: 'Combined', color: 'bg-sky-500' },
-                        { key: 'highway', tr: 'Şehir Dışı', en: 'Highway', color: 'bg-emerald-500' }
+                        { key: 'city', tr: 'Şehir İçi', en: 'City' },
+                        { key: 'combined', tr: 'Karma Sürüş', en: 'Combined' },
+                        { key: 'highway', tr: 'Şehir Dışı', en: 'Highway' }
                     ];
-                    const condRows = condKeys.map(c => {
+                    const condCards = condKeys.map(c => {
                         const sub = entries.filter(e => (e.condition || 'combined') === c.key);
                         if (sub.length === 0) return '';
                         const sm = computeMetrics(sub);
-                        const share = Math.round((sub.length / entries.length) * 100);
                         return `
-                            <div class="space-y-1">
-                                <div class="flex items-center justify-between text-xs">
-                                    <span class="font-bold text-slate-700 dark:text-slate-300">${isEn ? c.en : c.tr} <span class="text-slate-400 font-semibold">(${sub.length} ${isEn ? 'fills' : 'dolum'} • %${share})</span></span>
-                                    <span class="font-black text-slate-900 dark:text-white">${sm.avgLt.toFixed(1)} Lt • ${sm.costPerKm.toFixed(2)} ₺/km</span>
-                                </div>
-                                <div class="w-full h-2 rounded-full bg-slate-200/80 dark:bg-white/[0.06] overflow-hidden">
-                                    <div class="h-full rounded-full ${c.color}" style="width:${share}%"></div>
-                                </div>
+                            <div class="bg-slate-100/90 dark:bg-white/[0.03] rounded-2xl p-3 text-center">
+                                <p class="text-xs font-semibold text-slate-500">${isEn ? c.en : c.tr}</p>
+                                <p class="text-base font-black text-slate-900 dark:text-white mt-0.5">${sm.avgLt.toFixed(1)} Lt</p>
+                                <p class="text-xs font-bold text-emerald-500">${sm.costPerKm.toFixed(2)} ₺/km</p>
                             </div>
                         `;
                     }).filter(Boolean).join('');
 
                     analyticsBox.innerHTML = `
-                        <!-- Kart A: Fabrika Verisi & Önceki Dolum Kıyaslaması -->
-                        <div class="premium-card rounded-3xl p-4 space-y-3.5">
-                            <div class="flex items-center justify-between gap-2">
-                                <div>
-                                    <div class="flex items-center gap-1.5">
-                                        <h3 class="text-sm font-black text-slate-900 dark:text-white">${isEn ? 'Factory & Trend Comparison' : 'Fabrika & Geçmiş Kıyaslaması'}</h3>
-                                        <button type="button" onclick="openMetricInfo('factory_delta')" aria-label="Bilgi" class="w-5 h-5 rounded-full bg-slate-200/80 dark:bg-white/[0.08] text-[11px] font-black text-slate-500 dark:text-slate-300 flex items-center justify-center">i</button>
-                                    </div>
-                                    <p class="text-xs text-slate-500">${fuelDisplayName(activeRefFuel)} ${isEn ? 'reference benchmark' : 'referans bazlı analiz'}</p>
+                        <!-- Kart 1: İki Net Kıyaslama (Önceki Dolum + Fabrika Verisi) -->
+                        <div class="premium-card rounded-3xl p-4 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-1.5">
+                                    <h3 class="text-sm font-black text-slate-900 dark:text-white">${isEn ? 'Quick Comparison' : 'Hızlı Kıyaslama'}</h3>
+                                    <button type="button" onclick="openMetricInfo('factory_delta')" aria-label="Bilgi" class="w-5 h-5 rounded-full bg-slate-200/80 dark:bg-white/[0.08] text-[11px] font-black text-slate-500 dark:text-slate-300 flex items-center justify-center">i</button>
                                 </div>
-                                <span class="text-xs font-extrabold px-2.5 py-1 rounded-full ${factoryDiff <= 0 ? 'bg-emerald-500/15 text-emerald-500' : 'bg-amber-500/15 text-amber-500'}">
-                                    ${factoryDiff <= 0
-                                        ? (isEn ? `${Math.abs(factoryDiff).toFixed(1)} Lt under factory` : `Fabrikadan ${Math.abs(factoryDiff).toFixed(1)} Lt iyi`)
-                                        : (isEn ? `+${factoryDiff.toFixed(1)} Lt over factory` : `Fabrikadan +${factoryDiff.toFixed(1)} Lt fazla`)}
-                                </span>
+                                <span class="text-xs font-bold text-slate-400">${fuelDisplayName(activeRefFuel)}</span>
                             </div>
 
                             <div class="grid grid-cols-2 gap-2.5">
-                                <div class="bg-slate-100/90 dark:bg-white/[0.03] rounded-2xl p-3">
-                                    <p class="text-xs font-semibold text-slate-500">${isEn ? 'vs Factory Combined' : 'Fabrika Karma Farkı'}</p>
-                                    <p class="text-base font-black ${factoryDiff <= 0 ? 'text-emerald-500' : 'text-amber-500'} mt-0.5">
-                                        ${factoryDiff > 0 ? '+' : ''}${factoryDiff.toFixed(1)} Lt/100km
+                                ${prevBoxHtml}
+                                <div class="bg-slate-100/90 dark:bg-white/[0.03] rounded-2xl p-3.5 text-center">
+                                    <p class="text-xs font-semibold text-slate-500">${isEn ? 'vs Factory Spec' : 'Fabrika Verisine Göre'}</p>
+                                    <p class="text-lg font-black ${factoryDiff <= 0 ? 'text-emerald-500' : 'text-amber-500'} mt-1">
+                                        ${factoryDiff > 0 ? '+' : ''}${factoryDiff.toFixed(1)} Lt
                                     </p>
-                                    <p class="text-[11px] text-slate-400 mt-0.5">${isEn ? `Factory: ${spec.combined.toFixed(1)} Lt` : `Fabrika Karma: ${spec.combined.toFixed(1)} Lt`}</p>
-                                </div>
-                                ${deltaHtml}
-                            </div>
-
-                            <!-- Görsel Kıyaslama Çubukları -->
-                            <div class="space-y-2 pt-1">
-                                <div class="space-y-1">
-                                    <div class="flex justify-between text-xs font-bold">
-                                        <span class="text-emerald-500">${isEn ? 'Your Real Average' : 'Senin Gerçek Ortalaman'}</span>
-                                        <span class="text-slate-900 dark:text-white font-black">${userAvg.toFixed(1)} Lt/100km</span>
-                                    </div>
-                                    <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-white/[0.06] overflow-hidden">
-                                        <div class="h-full rounded-full bg-emerald-500" style="width:${userPct}%"></div>
-                                    </div>
-                                </div>
-                                <div class="space-y-1">
-                                    <div class="flex justify-between text-xs font-bold">
-                                        <span class="text-sky-500">${isEn ? 'Factory Combined' : 'Fabrika Karma Verisi'}</span>
-                                        <span class="text-slate-700 dark:text-slate-300 font-black">${spec.combined.toFixed(1)} Lt/100km</span>
-                                    </div>
-                                    <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-white/[0.06] overflow-hidden">
-                                        <div class="h-full rounded-full bg-sky-500" style="width:${facPct}%"></div>
-                                    </div>
-                                </div>
-                                <div class="space-y-1">
-                                    <div class="flex justify-between text-xs font-bold">
-                                        <span class="text-amber-500">${isEn ? 'Factory City' : 'Fabrika Şehir İçi'}</span>
-                                        <span class="text-slate-700 dark:text-slate-300 font-black">${spec.city.toFixed(1)} Lt/100km</span>
-                                    </div>
-                                    <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-white/[0.06] overflow-hidden">
-                                        <div class="h-full rounded-full bg-amber-500" style="width:${cityPct}%"></div>
-                                    </div>
+                                    <p class="text-xs font-bold text-slate-400 mt-0.5">
+                                        ${isEn ? `Factory: ${spec.combined.toFixed(1)} Lt` : `Fabrika: ${spec.combined.toFixed(1)} Lt`}
+                                    </p>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Kart B: Rekorlar & Pompa Birim Fiyat Analizi -->
+                        <!-- Kart 2: Özet Rekorlar (3 Temiz Kutu) -->
                         <div class="premium-card rounded-3xl p-4 space-y-3">
                             <div class="flex items-center gap-1.5">
-                                <h3 class="text-sm font-black text-slate-900 dark:text-white">${isEn ? 'Efficiency Records & Fuel Price' : 'Tüketim Rekorları & Pompa Fiyatı'}</h3>
+                                <h3 class="text-sm font-black text-slate-900 dark:text-white">${isEn ? 'Consumption Summary' : 'Tüketim Özeti'}</h3>
                                 <button type="button" onclick="openMetricInfo('records_price')" aria-label="Bilgi" class="w-5 h-5 rounded-full bg-slate-200/80 dark:bg-white/[0.08] text-[11px] font-black text-slate-500 dark:text-slate-300 flex items-center justify-center">i</button>
                             </div>
                             <div class="grid grid-cols-3 gap-2 text-center">
-                                <div class="bg-slate-100/90 dark:bg-white/[0.03] rounded-2xl p-2.5">
-                                    <p class="text-xs font-semibold text-slate-500">${isEn ? 'Best Record' : 'En Düşük'}</p>
+                                <div class="bg-slate-100/90 dark:bg-white/[0.03] rounded-2xl p-3">
+                                    <p class="text-xs font-semibold text-slate-500">${isEn ? 'Lowest' : 'En Düşük'}</p>
                                     <p class="text-base font-black text-emerald-500 mt-0.5">${bestLt.toFixed(1)} Lt</p>
                                 </div>
-                                <div class="bg-slate-100/90 dark:bg-white/[0.03] rounded-2xl p-2.5">
+                                <div class="bg-slate-100/90 dark:bg-white/[0.03] rounded-2xl p-3">
                                     <p class="text-xs font-semibold text-slate-500">${isEn ? 'Highest' : 'En Yüksek'}</p>
                                     <p class="text-base font-black text-rose-500 mt-0.5">${worstLt.toFixed(1)} Lt</p>
                                 </div>
-                                <div class="bg-slate-100/90 dark:bg-white/[0.03] rounded-2xl p-2.5">
-                                    <p class="text-xs font-semibold text-slate-500">${isEn ? 'Avg Lt Price' : 'Ort. Lt Fiyatı'}</p>
+                                <div class="bg-slate-100/90 dark:bg-white/[0.03] rounded-2xl p-3">
+                                    <p class="text-xs font-semibold text-slate-500">${isEn ? 'Avg Price' : 'Ort. Fiyat'}</p>
                                     <p class="text-base font-black text-slate-900 dark:text-white mt-0.5">${avgUnitPrice.toFixed(2)} ₺</p>
                                 </div>
                             </div>
-                            <div class="flex items-center justify-between text-xs px-1 pt-1 border-t border-slate-200/70 dark:border-white/[0.06] text-slate-500">
-                                <span>${isEn ? 'Last pump price:' : 'Son pompa fiyatı:'} <strong class="text-slate-800 dark:text-slate-200">${latestUnitPrice.toFixed(2)} ₺/Lt</strong></span>
-                                <span>${isEn ? 'Total distance:' : 'Toplam mesafe:'} <strong class="text-slate-800 dark:text-slate-200">${Math.round(m.totalKm).toLocaleString('tr-TR')} km</strong></span>
-                            </div>
                         </div>
 
-                        <!-- Kart C: Sürüş Koşuluna Göre Dağılım -->
-                        ${condRows ? `
+                        <!-- Kart 3: Yol Tipine Göre (Varsa sade 3 kutu) -->
+                        ${condCards ? `
                         <div class="premium-card rounded-3xl p-4 space-y-3">
                             <div class="flex items-center gap-1.5">
-                                <h3 class="text-sm font-black text-slate-900 dark:text-white">${isEn ? 'Driving Condition Breakdown' : 'Sürüş Koşuluna Göre Tüketim'}</h3>
+                                <h3 class="text-sm font-black text-slate-900 dark:text-white">${isEn ? 'By Driving Type' : 'Yol Tipine Göre'}</h3>
                                 <button type="button" onclick="openMetricInfo('driving_condition')" aria-label="Bilgi" class="w-5 h-5 rounded-full bg-slate-200/80 dark:bg-white/[0.08] text-[11px] font-black text-slate-500 dark:text-slate-300 flex items-center justify-center">i</button>
                             </div>
-                            <div class="space-y-2.5">${condRows}</div>
+                            <div class="grid grid-cols-3 gap-2">${condCards}</div>
                         </div>` : ''}
                     `;
                 }
@@ -2546,6 +2561,24 @@
         function renderCommunity() {
             const car = getActiveCar();
             const isEn = state.lang === 'en';
+            const optInCard = document.getElementById('community-optin-card');
+            const benchCard = document.getElementById('community-benchmark-card');
+            const optInChk = document.getElementById('anonymous-share-optin');
+            const shareEl = document.getElementById('anonymous-share-toggle');
+
+            if (optInChk) optInChk.checked = !!state.anonymousShare;
+            if (shareEl) shareEl.checked = !!state.anonymousShare;
+
+            if (!state.anonymousShare) {
+                if (optInCard) optInCard.classList.remove('hidden');
+                if (benchCard) benchCard.classList.add('hidden');
+                lucide.createIcons();
+                return;
+            }
+
+            if (optInCard) optInCard.classList.add('hidden');
+            if (benchCard) benchCard.classList.remove('hidden');
+
             const fuel = car.fuels.includes(state.activeFuel) ? state.activeFuel : car.fuels[0];
             const spec = car.specs[fuel] || Object.values(car.specs)[0];
             const entries = getCarEntries(car.id, fuel);
@@ -2568,15 +2601,16 @@
             }
             document.getElementById('comm-crowd-avg').textContent = `${crowdAvg.toFixed(1)} Lt`;
             document.getElementById('comm-factory-avg').textContent = `${spec.combined.toFixed(1)} Lt`;
-            const shareEl = document.getElementById('anonymous-share-toggle');
-            if (shareEl) shareEl.checked = !!state.anonymousShare;
         }
 
-        function toggleAnonymousShare() {
-            const el = document.getElementById('anonymous-share-toggle');
-            state.anonymousShare = el ? el.checked : true;
+        function setAnonymousShare(enabled) {
+            state.anonymousShare = !!enabled;
             saveState();
-            showToast(state.lang === 'en' ? 'Sharing preference updated' : 'Paylaşım tercihi güncellendi');
+            renderCommunity();
+            renderDashboard();
+            showToast(state.lang === 'en'
+                ? (state.anonymousShare ? 'Community comparison unlocked!' : 'Anonymous sharing disabled')
+                : (state.anonymousShare ? 'Topluluk kıyaslaması açıldı!' : 'Anonim veri katkısı kapatıldı'));
         }
 
         function renderGarage() {
@@ -3041,6 +3075,8 @@
             const engSel = document.getElementById(`${prefix}-engine`);
             const engines = getEnginesForModelYear(brand, model, year);
             engSel.innerHTML = engines.map((e, idx) => `<option value="${idx}">${e.name}</option>`).join('');
+            const lpgChk = document.getElementById(`${prefix}-has-lpg`);
+            if (lpgChk) lpgChk.checked = false;
             onSmartEngineChanged(prefix);
         }
 
@@ -3058,42 +3094,94 @@
             };
         }
 
+        function buildEngineConfigWithLpgOption(prefix, engine) {
+            const isPetrolEligible = engine && (engine.fuels.includes('Benzin') || engine.fuels.includes('LPG'));
+            const isFactoryEcoLpg = engine && /fabrika lpg|eco-g|eco lpg/i.test(engine.name || '');
+            const lpgBox = document.getElementById(`${prefix}-lpg-toggle-box`);
+            const lpgChk = document.getElementById(`${prefix}-has-lpg`);
+
+            if (lpgBox) {
+                if (isPetrolEligible) {
+                    lpgBox.classList.remove('hidden');
+                    lpgBox.classList.add('flex');
+                    if (isFactoryEcoLpg && lpgChk && !lpgChk.dataset.userTouched) {
+                        lpgChk.checked = true;
+                    }
+                } else {
+                    lpgBox.classList.add('hidden');
+                    lpgBox.classList.remove('flex');
+                    if (lpgChk) lpgChk.checked = false;
+                }
+            }
+
+            if (!isPetrolEligible) {
+                return {
+                    fuels: [...engine.fuels],
+                    specs: JSON.parse(JSON.stringify(engine.specs))
+                };
+            }
+
+            const hasLpg = lpgChk ? lpgChk.checked : false;
+            const petrolSpec = engine.specs.Benzin || Object.values(engine.specs)[0];
+            if (hasLpg) {
+                const lpgSpec = engine.specs.LPG || {
+                    city: Number((petrolSpec.city * 1.2).toFixed(1)),
+                    combined: Number((petrolSpec.combined * 1.2).toFixed(1)),
+                    highway: Number((petrolSpec.highway * 1.2).toFixed(1))
+                };
+                return {
+                    fuels: ['LPG', 'Benzin'],
+                    specs: {
+                        Benzin: JSON.parse(JSON.stringify(petrolSpec)),
+                        LPG: JSON.parse(JSON.stringify(lpgSpec))
+                    }
+                };
+            }
+            return {
+                fuels: ['Benzin'],
+                specs: {
+                    Benzin: JSON.parse(JSON.stringify(petrolSpec))
+                }
+            };
+        }
+
         function onSmartEngineChanged(prefix) {
             const preview = document.getElementById(`${prefix}-specs-preview`);
             const { engine } = getSelectedSmartEngineObj(prefix);
             if (!engine || !preview) return;
+            const resolved = buildEngineConfigWithLpgOption(prefix, engine);
             const isEn = state.lang === 'en';
-            preview.innerHTML = Object.entries(engine.specs).map(([fuel, sp]) => {
+            preview.innerHTML = Object.entries(resolved.specs).map(([fuel, sp]) => {
                 const fName = fuelDisplayName(fuel);
                 return `<div class="space-y-1.5">
                     <p class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400">${isEn ? `${fName} Factory Average (Lt/100km)` : `${fName} Fabrika Ortalaması (Lt/100km)`}</p>
                     <div class="grid grid-cols-3 gap-1.5 text-center">
-                        <div class="bg-white/75 dark:bg-cockpit-950/70 rounded-xl py-1.5 px-2">
-                            <p class="text-[11px] font-semibold text-slate-500">${isEn ? 'City' : 'Şehir İçi'}</p>
-                            <p class="text-sm font-black text-slate-900 dark:text-white">${sp.city.toFixed(1)} Lt</p>
+                        <div class="bg-white/75 dark:bg-cockpit-950/70 rounded-xl py-2 px-2">
+                            <p class="text-xs font-semibold text-slate-500">${isEn ? 'City' : 'Şehir İçi'}</p>
+                            <p class="text-base font-black text-slate-900 dark:text-white">${sp.city.toFixed(1)} Lt</p>
                         </div>
-                        <div class="bg-white/75 dark:bg-cockpit-950/70 rounded-xl py-1.5 px-2">
-                            <p class="text-[11px] font-semibold text-slate-500">${isEn ? 'Combined' : 'Karma'}</p>
-                            <p class="text-sm font-black text-amber-500">${sp.combined.toFixed(1)} Lt</p>
+                        <div class="bg-white/75 dark:bg-cockpit-950/70 rounded-xl py-2 px-2">
+                            <p class="text-xs font-semibold text-slate-500">${isEn ? 'Combined' : 'Karma'}</p>
+                            <p class="text-base font-black text-amber-500">${sp.combined.toFixed(1)} Lt</p>
                         </div>
-                        <div class="bg-white/75 dark:bg-cockpit-950/70 rounded-xl py-1.5 px-2">
-                            <p class="text-[11px] font-semibold text-slate-500">${isEn ? 'Highway' : 'Şehir Dışı'}</p>
-                            <p class="text-sm font-black text-emerald-500">${sp.highway.toFixed(1)} Lt</p>
+                        <div class="bg-white/75 dark:bg-cockpit-950/70 rounded-xl py-2 px-2">
+                            <p class="text-xs font-semibold text-slate-500">${isEn ? 'Highway' : 'Şehir Dışı'}</p>
+                            <p class="text-base font-black text-emerald-500">${sp.highway.toFixed(1)} Lt</p>
                         </div>
                     </div>
                 </div>`;
             }).join('');
         }
 
-        function onSmartBrandChange() { onSmartBrandChanged('smart'); }
-        function onSmartModelChange() { onSmartModelChanged('smart'); }
-        function onSmartYearChange() { onSmartYearChanged('smart'); }
-        function onSmartEngineChange() { onSmartEngineChanged('smart'); }
+        function onSmartBrandChange() { const c = document.getElementById('smart-has-lpg'); if (c) { c.checked = false; delete c.dataset.userTouched; } onSmartBrandChanged('smart'); }
+        function onSmartModelChange() { const c = document.getElementById('smart-has-lpg'); if (c) { c.checked = false; delete c.dataset.userTouched; } onSmartModelChanged('smart'); }
+        function onSmartYearChange() { const c = document.getElementById('smart-has-lpg'); if (c) { c.checked = false; delete c.dataset.userTouched; } onSmartYearChanged('smart'); }
+        function onSmartEngineChange() { const c = document.getElementById('smart-has-lpg'); if (c) { c.checked = false; delete c.dataset.userTouched; } onSmartEngineChanged('smart'); }
 
-        function onOnbBrandChange() { onSmartBrandChanged('onb'); }
-        function onOnbModelChange() { onSmartModelChanged('onb'); }
-        function onOnbYearChange() { onSmartYearChanged('onb'); }
-        function onOnbEngineChange() { onSmartEngineChanged('onb'); }
+        function onOnbBrandChange() { const c = document.getElementById('onb-has-lpg'); if (c) { c.checked = false; delete c.dataset.userTouched; } onSmartBrandChanged('onb'); }
+        function onOnbModelChange() { const c = document.getElementById('onb-has-lpg'); if (c) { c.checked = false; delete c.dataset.userTouched; } onSmartModelChanged('onb'); }
+        function onOnbYearChange() { const c = document.getElementById('onb-has-lpg'); if (c) { c.checked = false; delete c.dataset.userTouched; } onSmartYearChanged('onb'); }
+        function onOnbEngineChange() { const c = document.getElementById('onb-has-lpg'); if (c) { c.checked = false; delete c.dataset.userTouched; } onSmartEngineChanged('onb'); }
 
         function openAddCarModal() {
             initSmartSelector('smart');
@@ -3111,6 +3199,7 @@
             e.preventDefault();
             const { brand, model, year, bodyType, engine } = getSelectedSmartEngineObj('smart');
             if (!engine) return;
+            const resolved = buildEngineConfigWithLpgOption('smart', engine);
             const nickEl = document.getElementById('smart-nickname');
             const nickname = nickEl ? nickEl.value.trim() : '';
             const newCar = {
@@ -3120,8 +3209,8 @@
                 nickname,
                 year,
                 bodyType,
-                fuels: [...engine.fuels],
-                specs: JSON.parse(JSON.stringify(engine.specs))
+                fuels: resolved.fuels,
+                specs: resolved.specs
             };
             if (nickEl) nickEl.value = '';
             state.cars.push(newCar);
@@ -3137,6 +3226,7 @@
             e.preventDefault();
             const { brand, model, year, bodyType, engine } = getSelectedSmartEngineObj('onb');
             if (!engine) return;
+            const resolved = buildEngineConfigWithLpgOption('onb', engine);
             const nickEl = document.getElementById('onb-nickname');
             const nickname = nickEl ? nickEl.value.trim() : '';
             const newCar = {
@@ -3146,8 +3236,8 @@
                 nickname,
                 year,
                 bodyType,
-                fuels: [...engine.fuels],
-                specs: JSON.parse(JSON.stringify(engine.specs))
+                fuels: resolved.fuels,
+                specs: resolved.specs
             };
             if (nickEl) nickEl.value = '';
             state.cars = [newCar];
@@ -3221,12 +3311,29 @@
             if (!car) return;
             const isEn = state.lang === 'en';
             const fields = document.getElementById('edit-specs-fields');
+            const isPetrolCar = car.fuels.includes('Benzin') || car.fuels.includes('LPG');
+            const hasLpg = car.fuels.includes('LPG');
+            const petrolBase = car.specs.Benzin || Object.values(car.specs)[0];
+            const defaultLpg = car.specs.LPG || {
+                city: Number((petrolBase.city * 1.2).toFixed(1)),
+                combined: Number((petrolBase.combined * 1.2).toFixed(1)),
+                highway: Number((petrolBase.highway * 1.2).toFixed(1))
+            };
+
             fields.innerHTML = `
                 <div class="p-3.5 rounded-2xl bg-slate-100 dark:bg-white/[0.04] space-y-1.5">
                     <label class="block text-xs font-extrabold text-slate-600 dark:text-slate-300">${isEn ? 'Custom Vehicle Name (Optional)' : 'Araca Özel İsim (Opsiyonel)'}</label>
                     <input type="text" id="edit-car-nickname" maxlength="30" value="${car.nickname || ''}" placeholder="${isEn ? 'e.g. Company Car, Daily Driver...' : 'Örn: Şirket Aracı, Kırmızı Egea...'}" class="w-full bg-white dark:bg-cockpit-950 rounded-xl px-3 py-2 text-sm font-bold">
                 </div>
-            ` + Object.entries(car.specs).map(([fuel, sp]) => {
+                ${isPetrolCar ? `
+                <label class="flex items-center justify-between gap-2.5 p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/25 cursor-pointer">
+                    <div class="min-w-0">
+                        <p class="text-sm font-extrabold text-amber-600 dark:text-amber-400">${isEn ? 'My car has LPG' : 'Aracımda LPG var'}</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">${isEn ? 'Enable or disable LPG tracking for this vehicle' : 'Bu araçta LPG takibini açıp kapatabilirsiniz'}</p>
+                    </div>
+                    <input type="checkbox" id="edit-car-has-lpg" ${hasLpg ? 'checked' : ''} onchange="toggleEditModalLpgBox(this.checked)" class="w-5 h-5 accent-emerald-500 shrink-0">
+                </label>` : ''}
+            ` + Object.entries(car.specs).filter(([f]) => f !== 'LPG').map(([fuel, sp]) => {
                 const fName = fuelDisplayName(fuel);
                 return `
                 <div class="p-3.5 rounded-2xl bg-slate-100 dark:bg-white/[0.04] space-y-2">
@@ -3246,9 +3353,34 @@
                         </div>
                     </div>
                 </div>`;
-            }).join('');
+            }).join('') + (isPetrolCar ? `
+                <div id="edit-lpg-specs-box" class="${hasLpg ? '' : 'hidden'} p-3.5 rounded-2xl bg-slate-100 dark:bg-white/[0.04] space-y-2">
+                    <p class="text-xs font-extrabold text-amber-500">${isEn ? 'LPG Reference Values (Lt/100km)' : 'LPG Referans Değerleri (Lt/100km)'}</p>
+                    <div class="grid grid-cols-3 gap-2">
+                        <div>
+                            <label class="text-xs font-semibold text-slate-500">${isEn ? 'City' : 'Şehir İçi'}</label>
+                            <input type="number" step="0.1" id="edit-LPG-city" value="${defaultLpg.city}" class="w-full bg-white dark:bg-cockpit-950 rounded-xl px-2.5 py-2 text-sm font-bold">
+                        </div>
+                        <div>
+                            <label class="text-xs font-semibold text-slate-500">${isEn ? 'Combined' : 'Karma'}</label>
+                            <input type="number" step="0.1" id="edit-LPG-combined" value="${defaultLpg.combined}" class="w-full bg-white dark:bg-cockpit-950 rounded-xl px-2.5 py-2 text-sm font-bold">
+                        </div>
+                        <div>
+                            <label class="text-xs font-semibold text-slate-500">${isEn ? 'Highway' : 'Şehir Dışı'}</label>
+                            <input type="number" step="0.1" id="edit-LPG-highway" value="${defaultLpg.highway}" class="w-full bg-white dark:bg-cockpit-950 rounded-xl px-2.5 py-2 text-sm font-bold">
+                        </div>
+                    </div>
+                </div>
+            ` : '');
             const m = document.getElementById('edit-specs-modal');
             m.classList.remove('hidden'); m.classList.add('flex');
+        }
+
+        function toggleEditModalLpgBox(checked) {
+            const box = document.getElementById('edit-lpg-specs-box');
+            if (!box) return;
+            if (checked) box.classList.remove('hidden');
+            else box.classList.add('hidden');
         }
 
         function closeEditSpecsModal() {
@@ -3262,10 +3394,30 @@
             if (!car) return;
             const nickInput = document.getElementById('edit-car-nickname');
             if (nickInput) car.nickname = nickInput.value.trim();
-            Object.keys(car.specs).forEach(fuel => {
-                const c = parseFloat(document.getElementById(`edit-${fuel}-city`).value);
-                const m = parseFloat(document.getElementById(`edit-${fuel}-combined`).value);
-                const h = parseFloat(document.getElementById(`edit-${fuel}-highway`).value);
+
+            const lpgToggle = document.getElementById('edit-car-has-lpg');
+            if (lpgToggle) {
+                if (lpgToggle.checked) {
+                    if (!car.fuels.includes('LPG')) car.fuels.unshift('LPG');
+                    const lc = parseFloat(document.getElementById('edit-LPG-city')?.value);
+                    const lm = parseFloat(document.getElementById('edit-LPG-combined')?.value);
+                    const lh = parseFloat(document.getElementById('edit-LPG-highway')?.value);
+                    if (!isNaN(lc) && !isNaN(lm) && !isNaN(lh)) {
+                        car.specs.LPG = { city: lc, combined: lm, highway: lh };
+                    }
+                } else {
+                    car.fuels = car.fuels.filter(f => f !== 'LPG');
+                    delete car.specs.LPG;
+                    if (state.activeFuel === 'LPG' && car.id === state.activeCarId) {
+                        state.activeFuel = car.fuels[0] || 'Benzin';
+                    }
+                }
+            }
+
+            Object.keys(car.specs).filter(f => f !== 'LPG').forEach(fuel => {
+                const c = parseFloat(document.getElementById(`edit-${fuel}-city`)?.value);
+                const m = parseFloat(document.getElementById(`edit-${fuel}-combined`)?.value);
+                const h = parseFloat(document.getElementById(`edit-${fuel}-highway`)?.value);
                 if (!isNaN(c) && !isNaN(m) && !isNaN(h)) {
                     car.specs[fuel] = { city: c, combined: m, highway: h };
                 }
