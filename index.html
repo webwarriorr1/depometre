@@ -33,7 +33,22 @@
     <style>
         * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
         body { font-family: 'Inter', sans-serif; overscroll-behavior-y: none; padding-top: env(safe-area-inset-top); }
-        input[type="date"] { min-width: 0; max-width: 100%; -webkit-appearance: none; appearance: none; }
+        input[type="date"] {
+            display: block;
+            width: 100%;
+            min-width: 0;
+            max-width: 100%;
+            height: 46px;
+            line-height: 1.2;
+            text-align: left;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+        input[type="date"]::-webkit-date-and-time-value {
+            text-align: left;
+            margin: 0;
+            padding: 0;
+        }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
         .premium-card {
@@ -259,11 +274,48 @@
                     <div class="grid grid-cols-2 gap-3">
                         <div class="min-w-0">
                             <label id="lbl-form-date" class="block text-sm font-bold text-slate-600 dark:text-slate-300 mb-1">Tarih</label>
-                            <input type="date" id="entry-date" required class="w-full min-w-0 max-w-full bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3 py-3 text-sm font-bold text-slate-900 dark:text-white">
+                            <input type="date" id="entry-date" required class="w-full min-w-0 max-w-full bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3 py-2.5 text-sm font-bold text-slate-900 dark:text-white">
                         </div>
                         <div class="min-w-0">
                             <label id="lbl-form-unit-price" class="block text-sm font-bold text-slate-600 dark:text-slate-300 mb-1">Litre Fiyatı (₺)</label>
-                            <input type="number" step="0.01" id="entry-unit-price" oninput="recalcFromUnitOrLiters()" placeholder="27.10" required class="w-full min-w-0 bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3 py-3 text-base font-bold text-slate-900 dark:text-white">
+                            <input type="number" step="0.01" id="entry-unit-price" oninput="recalcFromUnitOrLiters()" placeholder="27.10" required class="w-full min-w-0 h-[46px] bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3 py-2.5 text-base font-bold text-slate-900 dark:text-white">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label id="lbl-form-liters" class="block text-sm font-bold text-slate-600 dark:text-slate-300 mb-1">Alınan Litre (Lt)</label>
+                            <input type="number" step="0.01" id="entry-liters" oninput="recalcFromUnitOrLiters()" placeholder="34.50" required class="w-full h-[46px] bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3 py-2.5 text-base font-bold text-slate-900 dark:text-white">
+                        </div>
+                        <div>
+                            <label id="lbl-form-total-tl" class="block text-sm font-bold text-slate-600 dark:text-slate-300 mb-1">Toplam Tutar (₺)</label>
+                            <input type="number" step="0.01" id="entry-total-tl" oninput="recalcFromTotal()" placeholder="934.95" required class="w-full h-[46px] bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3 py-2.5 text-base font-bold text-slate-900 dark:text-white">
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label id="lbl-form-distance" class="text-sm font-bold text-slate-600 dark:text-slate-300">Mesafe Giriş Tipi</label>
+                            <div class="flex gap-1 bg-slate-200/70 dark:bg-cockpit-950 p-1 rounded-xl">
+                                <button type="button" id="dist-mode-trip" onclick="setDistanceMode('trip')" class="px-3 py-1 rounded-lg text-xs font-extrabold bg-emerald-500 text-slate-950">Yapılan KM</button>
+                                <button type="button" id="dist-mode-odo" onclick="setDistanceMode('odo')" class="px-3 py-1 rounded-lg text-xs font-bold text-slate-500">Kadran KM</button>
+                            </div>
+                        </div>
+                        <input type="number" step="0.1" id="entry-distance" placeholder="Örn: 445 km" required class="w-full h-[46px] bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3 py-2.5 text-base font-bold text-slate-900 dark:text-white">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label id="lbl-form-condition" class="block text-sm font-bold text-slate-600 dark:text-slate-300 mb-1">Kullanım Koşulu</label>
+                            <select id="entry-condition" class="w-full h-[46px] bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3 py-2.5 text-sm font-bold text-slate-900 dark:text-white">
+                                <option id="opt-cond-combined" value="combined">Karma Sürüş</option>
+                                <option id="opt-cond-city" value="city">Şehir İçi</option>
+                                <option id="opt-cond-highway" value="highway">Şehir Dışı</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label id="lbl-form-note" class="block text-sm font-bold text-slate-600 dark:text-slate-300 mb-1">İstasyon / Not</label>
+                            <input type="text" id="entry-note" placeholder="Örn: Opet / Shell" class="w-full h-[46px] bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3 py-2.5 text-sm font-bold text-slate-900 dark:text-white">
                         </div>
                     </div>
 
@@ -472,7 +524,7 @@
                             <select id="smart-engine" onchange="onSmartEngineChange()" class="w-full bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3 py-2.5 text-sm font-bold"></select>
                         </div>
                     </div>
-                    <div id="smart-specs-preview" class="bg-emerald-500/10 border border-emerald-500/25 rounded-2xl p-3 text-xs space-y-1"></div>
+                    <div id="smart-specs-preview" class="bg-emerald-500/10 border border-emerald-500/25 rounded-2xl p-3 space-y-2.5"></div>
                     <button id="btn-smart-catalog-submit" type="submit" class="w-full py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm">Katalogdan Garaja Ekle</button>
                 </form>
 
@@ -515,16 +567,16 @@
                         <p id="smart-man-primary-label" class="text-xs font-extrabold text-emerald-500">Benzin Fabrika Tüketimi (Lt/100km)</p>
                         <div class="grid grid-cols-3 gap-2">
                             <div>
-                                <label id="lbl-smart-city" class="block text-[11px] text-slate-500 mb-0.5">Şehir İçi</label>
-                                <input type="number" step="0.1" id="smart-man-city" placeholder="8.5" required class="w-full bg-white dark:bg-cockpit-900 rounded-xl px-2.5 py-2 text-xs font-bold">
+                                <label id="lbl-smart-city" class="block text-xs font-semibold text-slate-500 mb-1">Şehir İçi</label>
+                                <input type="number" step="0.1" id="smart-man-city" placeholder="8.5" required class="w-full bg-white dark:bg-cockpit-900 rounded-xl px-2.5 py-2 text-sm font-bold">
                             </div>
                             <div>
-                                <label id="lbl-smart-combined" class="block text-[11px] text-slate-500 mb-0.5">Karma</label>
-                                <input type="number" step="0.1" id="smart-man-combined" placeholder="6.8" required class="w-full bg-white dark:bg-cockpit-900 rounded-xl px-2.5 py-2 text-xs font-bold">
+                                <label id="lbl-smart-combined" class="block text-xs font-semibold text-slate-500 mb-1">Karma</label>
+                                <input type="number" step="0.1" id="smart-man-combined" placeholder="6.8" required class="w-full bg-white dark:bg-cockpit-900 rounded-xl px-2.5 py-2 text-sm font-bold">
                             </div>
                             <div>
-                                <label id="lbl-smart-highway" class="block text-[11px] text-slate-500 mb-0.5">Şehir Dışı</label>
-                                <input type="number" step="0.1" id="smart-man-highway" placeholder="5.6" required class="w-full bg-white dark:bg-cockpit-900 rounded-xl px-2.5 py-2 text-xs font-bold">
+                                <label id="lbl-smart-highway" class="block text-xs font-semibold text-slate-500 mb-1">Şehir Dışı</label>
+                                <input type="number" step="0.1" id="smart-man-highway" placeholder="5.6" required class="w-full bg-white dark:bg-cockpit-900 rounded-xl px-2.5 py-2 text-sm font-bold">
                             </div>
                         </div>
                     </div>
@@ -534,16 +586,16 @@
                         <p id="lbl-smart-lpg-header" class="text-xs font-extrabold text-amber-500">LPG Ortalama Tüketimi (Lt/100km)</p>
                         <div class="grid grid-cols-3 gap-2">
                             <div>
-                                <label id="lbl-smart-lpg-city" class="block text-[11px] text-slate-500 mb-0.5">Şehir İçi</label>
-                                <input type="number" step="0.1" id="smart-man-lpg-city" placeholder="10.2" class="w-full bg-white dark:bg-cockpit-900 rounded-xl px-2.5 py-2 text-xs font-bold">
+                                <label id="lbl-smart-lpg-city" class="block text-xs font-semibold text-slate-500 mb-1">Şehir İçi</label>
+                                <input type="number" step="0.1" id="smart-man-lpg-city" placeholder="10.2" class="w-full bg-white dark:bg-cockpit-900 rounded-xl px-2.5 py-2 text-sm font-bold">
                             </div>
                             <div>
-                                <label id="lbl-smart-lpg-combined" class="block text-[11px] text-slate-500 mb-0.5">Karma</label>
-                                <input type="number" step="0.1" id="smart-man-lpg-combined" placeholder="8.2" class="w-full bg-white dark:bg-cockpit-900 rounded-xl px-2.5 py-2 text-xs font-bold">
+                                <label id="lbl-smart-lpg-combined" class="block text-xs font-semibold text-slate-500 mb-1">Karma</label>
+                                <input type="number" step="0.1" id="smart-man-lpg-combined" placeholder="8.2" class="w-full bg-white dark:bg-cockpit-900 rounded-xl px-2.5 py-2 text-sm font-bold">
                             </div>
                             <div>
-                                <label id="lbl-smart-lpg-highway" class="block text-[11px] text-slate-500 mb-0.5">Şehir Dışı</label>
-                                <input type="number" step="0.1" id="smart-man-lpg-highway" placeholder="6.7" class="w-full bg-white dark:bg-cockpit-900 rounded-xl px-2.5 py-2 text-xs font-bold">
+                                <label id="lbl-smart-lpg-highway" class="block text-xs font-semibold text-slate-500 mb-1">Şehir Dışı</label>
+                                <input type="number" step="0.1" id="smart-man-lpg-highway" placeholder="6.7" class="w-full bg-white dark:bg-cockpit-900 rounded-xl px-2.5 py-2 text-sm font-bold">
                             </div>
                         </div>
                     </div>
@@ -615,7 +667,7 @@
                         </div>
                     </div>
 
-                    <div id="onb-specs-preview" class="bg-emerald-500/10 border border-emerald-500/25 rounded-2xl p-3 text-xs space-y-1"></div>
+                    <div id="onb-specs-preview" class="bg-emerald-500/10 border border-emerald-500/25 rounded-2xl p-3 space-y-2.5"></div>
 
                     <button id="btn-onb-cat-submit" type="submit" class="w-full py-3.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm rounded-2xl transition shadow-lg shadow-emerald-500/25">
                         Aracımı Kaydet ve Başla
@@ -659,16 +711,34 @@
                         <p id="onb-man-primary-label" class="text-xs font-extrabold text-emerald-500">Benzin Fabrika Tüketimi (Lt/100km)</p>
                         <div class="grid grid-cols-3 gap-2">
                             <div>
-                                <label id="lbl-onb-city" class="block text-[11px] text-slate-500 mb-0.5">Şehir İçi</label>
-                                <input type="number" step="0.1" id="onb-man-city" placeholder="8.5" required class="w-full bg-white dark:bg-cockpit-900 rounded-xl px-2.5 py-2 text-xs font-bold">
+                                <label id="lbl-onb-city" class="block text-xs font-semibold text-slate-500 mb-1">Şehir İçi</label>
+                                <input type="number" step="0.1" id="onb-man-city" placeholder="8.5" required class="w-full bg-white dark:bg-cockpit-900 rounded-xl px-2.5 py-2 text-sm font-bold">
                             </div>
                             <div>
-                                <label id="lbl-onb-combined" class="block text-[11px] text-slate-500 mb-0.5">Karma</label>
-                                <input type="number" step="0.1" id="onb-man-combined" placeholder="6.8" required class="w-full bg-white dark:bg-cockpit-900 rounded-xl px-2.5 py-2 text-xs font-bold">
+                                <label id="lbl-onb-combined" class="block text-xs font-semibold text-slate-500 mb-1">Karma</label>
+                                <input type="number" step="0.1" id="onb-man-combined" placeholder="6.8" required class="w-full bg-white dark:bg-cockpit-900 rounded-xl px-2.5 py-2 text-sm font-bold">
                             </div>
                             <div>
-                                <label id="lbl-onb-highway" class="block text-[11px] text-slate-500 mb-0.5">Şehir Dışı</label>
-                                <input type="number" step="0.1" id="onb-man-highway" placeholder="5.6" required class="w-full bg-white dark:bg-cockpit-900 rounded-xl px-2.5 py-2 text-xs font-bold">
+                                <label id="lbl-onb-highway" class="block text-xs font-semibold text-slate-500 mb-1">Şehir Dışı</label>
+                                <input type="number" step="0.1" id="onb-man-highway" placeholder="5.6" required class="w-full bg-white dark:bg-cockpit-900 rounded-xl px-2.5 py-2 text-sm font-bold">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="onb-man-lpg-box" class="bg-slate-100 dark:bg-cockpit-950 p-3 rounded-2xl border border-slate-200 dark:border-white/[0.08] space-y-2">
+                        <p id="lbl-onb-lpg-header" class="text-xs font-extrabold text-amber-500">LPG Ortalama Tüketimi (Lt/100km)</p>
+                        <div class="grid grid-cols-3 gap-2">
+                            <div>
+                                <label id="lbl-onb-lpg-city" class="block text-xs font-semibold text-slate-500 mb-1">Şehir İçi</label>
+                                <input type="number" step="0.1" id="onb-man-lpg-city" placeholder="10.2" class="w-full bg-white dark:bg-cockpit-900 rounded-xl px-2.5 py-2 text-sm font-bold">
+                            </div>
+                            <div>
+                                <label id="lbl-onb-lpg-combined" class="block text-xs font-semibold text-slate-500 mb-1">Karma</label>
+                                <input type="number" step="0.1" id="onb-man-lpg-combined" placeholder="8.2" class="w-full bg-white dark:bg-cockpit-900 rounded-xl px-2.5 py-2 text-sm font-bold">
+                            </div>
+                            <div>
+                                <label id="lbl-onb-lpg-highway" class="block text-xs font-semibold text-slate-500 mb-1">Şehir Dışı</label>
+                                <input type="number" step="0.1" id="onb-man-lpg-highway" placeholder="6.7" class="w-full bg-white dark:bg-cockpit-900 rounded-xl px-2.5 py-2 text-sm font-bold">
                             </div>
                         </div>
                     </div>
@@ -1669,76 +1739,6 @@
                 `);
             }
 
-            if (state.visibleWidgets.factory_ref && spec) {
-                cards.push(`
-                    <div class="premium-card rounded-3xl p-4 space-y-2.5">
-                        <div class="flex items-center justify-between">
-                            <span class="text-xs font-extrabold text-slate-900 dark:text-white">${isEn ? `Factory Reference (${fName})` : `Fabrika Referans Verisi (${fName})`}</span>
-                            <button onclick="openEditSpecsModal('${car.id}')" class="text-xs font-bold text-emerald-500 hover:underline">${isEn ? 'Edit' : 'Düzenle'}</button>
-                        </div>
-                        <div class="grid grid-cols-3 gap-2 text-center">
-                            <div class="bg-slate-100 dark:bg-white/[0.03] rounded-2xl p-2">
-                                <p class="text-[11px] text-slate-500">${isEn ? 'City' : 'Şehir İçi'}</p>
-                                <p class="text-sm font-black text-slate-900 dark:text-white">${spec.city.toFixed(1)} Lt</p>
-                            </div>
-                            <div class="bg-slate-100 dark:bg-white/[0.03] rounded-2xl p-2">
-                                <p class="text-[11px] text-slate-500">${isEn ? 'Combined' : 'Karma'}</p>
-                                <p class="text-sm font-black text-amber-500">${spec.combined.toFixed(1)} Lt</p>
-                            </div>
-                            <div class="bg-slate-100 dark:bg-white/[0.03] rounded-2xl p-2">
-                                <p class="text-[11px] text-slate-500">${isEn ? 'Highway' : 'Şehir Dışı'}</p>
-                                <p class="text-sm font-black text-emerald-500">${spec.highway.toFixed(1)} Lt</p>
-                            </div>
-                        </div>
-                    </div>
-                `);
-            }
-
-            if (state.visibleWidgets.general_stats && entries.length > 0) {
-                cards.push(`
-                    <div class="premium-card rounded-3xl p-4 flex items-center justify-between">
-                        <div>
-                            <p class="text-xs font-extrabold text-slate-900 dark:text-white">${isEn ? 'General Statistics' : 'Genel İstatistikler'}</p>
-                            <p class="text-[11px] text-slate-500">${isEn ? `${m.count} refuels recorded` : `${m.count} dolum kaydı`}</p>
-                        </div>
-                        <div class="text-right">
-                            <p class="text-sm font-black text-slate-900 dark:text-white">${m.totalTl.toLocaleString('tr-TR', { maximumFractionDigits: 0 })} ₺</p>
-                            <p class="text-[11px] text-slate-500">${isEn ? 'Total Fuel Expense' : 'Toplam Yakıt Harcaması'}</p>
-                        </div>
-                    </div>
-                `);
-            }
-
-            if (state.visibleWidgets.community_card && spec) {
-                const crowdAvg = Number((spec.combined * 1.04).toFixed(1));
-                cards.push(`
-                    <div onclick="switchTab('community')" class="premium-card rounded-3xl p-4 flex items-center justify-between cursor-pointer pressable">
-                        <div>
-                            <p class="text-xs font-extrabold text-slate-900 dark:text-white">${isEn ? 'Community Benchmark' : 'Topluluk Kıyaslaması'}</p>
-                            <p class="text-[11px] text-slate-500">${isEn ? `Crowd Avg: ${crowdAvg} Lt/100km` : `Topluluk Ort: ${crowdAvg} Lt/100km`}</p>
-                        </div>
-                        <span class="text-xs font-extrabold text-sky-500">${isEn ? 'Details →' : 'Detay →'}</span>
-                    </div>
-                `);
-            }
-
-            if (state.visibleWidgets.monthly_budget) {
-                const now = new Date();
-                const ym = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
-                const monthTotal = getCarEntries(car.id, 'ALL')
-                    .filter(e => (e.date || '').startsWith(ym))
-                    .reduce((s, e) => s + Number(e.totalTl || 0), 0);
-                cards.push(`
-                    <div class="premium-card rounded-3xl p-4 flex items-center justify-between">
-                        <div>
-                            <p class="text-xs font-extrabold text-slate-900 dark:text-white">${isEn ? 'Monthly Fuel Budget' : 'Bu Ayki Yakıt Gideri'}</p>
-                            <p class="text-[11px] text-slate-500">${ym}</p>
-                        </div>
-                        <p class="text-sm font-black text-emerald-500">${monthTotal.toLocaleString('tr-TR', { maximumFractionDigits: 0 })} ₺</p>
-                    </div>
-                `);
-            }
-
             container.innerHTML = cards.join('');
             lucide.createIcons();
         }
@@ -1797,9 +1797,9 @@
                         const pct = Math.max(Math.round((v / maxVal) * 100), 14);
                         return `
                             <div class="flex-1 flex flex-col items-center justify-end h-full gap-1">
-                                <span class="text-[10px] font-extrabold text-slate-600 dark:text-slate-300">${v.toFixed(chartMode === 'lt' ? 1 : 2)}</span>
+                                <span class="text-xs font-extrabold text-slate-600 dark:text-slate-300">${v.toFixed(chartMode === 'lt' ? 1 : 2)}</span>
                                 <div class="w-full max-w-[28px] rounded-t-xl bg-gradient-to-t from-emerald-500 to-sky-400 transition-all" style="height:${pct}%"></div>
-                                <span class="text-[10px] text-slate-400">${(e.date || '').slice(5)}</span>
+                                <span class="text-[11px] font-semibold text-slate-400">${(e.date || '').slice(5)}</span>
                             </div>
                         `;
                     }).join('');
@@ -1942,15 +1942,15 @@
                     histList.innerHTML = activeEntries.map(e => {
                         const lt100 = (e.liters / e.distanceKm) * 100;
                         return `
-                            <div class="flex items-center justify-between p-2.5 rounded-2xl bg-slate-100/80 dark:bg-white/[0.03] text-xs">
+                            <div class="flex items-center justify-between p-3 rounded-2xl bg-slate-100/80 dark:bg-white/[0.03] text-sm">
                                 <div>
                                     <span class="font-extrabold text-emerald-500">${fuelDisplayName(e.fuel)}</span>
-                                    <span class="text-slate-500 ml-1.5">${e.date}</span>
-                                    <p class="text-[11px] text-slate-500 mt-0.5">${e.distanceKm} km • ${e.liters.toFixed(1)} Lt</p>
+                                    <span class="text-xs text-slate-500 ml-1.5">${e.date}</span>
+                                    <p class="text-xs text-slate-500 mt-0.5">${e.distanceKm} km • ${e.liters.toFixed(1)} Lt</p>
                                 </div>
                                 <div class="text-right">
                                     <p class="font-black text-slate-900 dark:text-white">${lt100.toFixed(1)} Lt/100km</p>
-                                    <p class="text-[11px] text-slate-500">${Number(e.totalTl).toFixed(0)} ₺</p>
+                                    <p class="text-xs text-slate-500">${Number(e.totalTl).toFixed(0)} ₺</p>
                                 </div>
                             </div>
                         `;
@@ -2005,8 +2005,8 @@
             const btnOdo = document.getElementById('dist-mode-odo');
             const inp = document.getElementById('entry-distance');
             if (btnTrip && btnOdo) {
-                btnTrip.className = mode === 'trip' ? 'px-2 py-1 rounded-lg text-[11px] font-extrabold bg-emerald-500 text-slate-950' : 'px-2 py-1 rounded-lg text-[11px] font-bold text-slate-500';
-                btnOdo.className = mode === 'odo' ? 'px-2 py-1 rounded-lg text-[11px] font-extrabold bg-emerald-500 text-slate-950' : 'px-2 py-1 rounded-lg text-[11px] font-bold text-slate-500';
+                btnTrip.className = mode === 'trip' ? 'px-3 py-1 rounded-lg text-xs font-extrabold bg-emerald-500 text-slate-950' : 'px-3 py-1 rounded-lg text-xs font-bold text-slate-500';
+                btnOdo.className = mode === 'odo' ? 'px-3 py-1 rounded-lg text-xs font-extrabold bg-emerald-500 text-slate-950' : 'px-3 py-1 rounded-lg text-xs font-bold text-slate-500';
             }
             if (inp) inp.placeholder = mode === 'trip' ? (isEn ? 'e.g. 445 km' : 'Örn: 445 km') : (isEn ? 'e.g. 148920 km' : 'Örn: 148920 km');
         }
@@ -2135,10 +2135,10 @@
             const list = document.getElementById('customize-toggles-list');
             const isEn = state.lang === 'en';
             list.innerHTML = WIDGET_DEFINITIONS.map(w => `
-                <label class="flex items-center justify-between p-3 rounded-2xl bg-slate-100 dark:bg-white/[0.04] cursor-pointer">
+                <label class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-100 dark:bg-white/[0.04] cursor-pointer">
                     <div>
-                        <p class="text-xs font-extrabold text-slate-900 dark:text-white">${isEn ? w.titleEn : w.title}</p>
-                        <p class="text-[11px] text-slate-500">${isEn ? w.descEn : w.desc}</p>
+                        <p class="text-sm font-extrabold text-slate-900 dark:text-white">${isEn ? w.titleEn : w.title}</p>
+                        <p class="text-xs text-slate-500">${isEn ? w.descEn : w.desc}</p>
                     </div>
                     <input type="checkbox" ${state.visibleWidgets[w.id] ? 'checked' : ''} onchange="toggleWidgetVisibility('${w.id}')" class="w-5 h-5 accent-emerald-500">
                 </label>
@@ -2325,9 +2325,22 @@
             const isEn = state.lang === 'en';
             preview.innerHTML = Object.entries(engine.specs).map(([fuel, sp]) => {
                 const fName = fuelDisplayName(fuel);
-                return `<div class="flex justify-between font-bold text-slate-700 dark:text-slate-200">
-                    <span>${isEn ? `${fName} Factory Avg:` : `${fName} Fabrika Ortalaması:`}</span>
-                    <span class="text-emerald-600 dark:text-emerald-400">${isEn ? `City ${sp.city} • Comb ${sp.combined} • Hwy ${sp.highway} Lt` : `Ş.İçi ${sp.city} • Karma ${sp.combined} • Ş.Dışı ${sp.highway} Lt`}</span>
+                return `<div class="space-y-1.5">
+                    <p class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400">${isEn ? `${fName} Factory Average (Lt/100km)` : `${fName} Fabrika Ortalaması (Lt/100km)`}</p>
+                    <div class="grid grid-cols-3 gap-1.5 text-center">
+                        <div class="bg-white/75 dark:bg-cockpit-950/70 rounded-xl py-1.5 px-2">
+                            <p class="text-[11px] font-semibold text-slate-500">${isEn ? 'City' : 'Şehir İçi'}</p>
+                            <p class="text-sm font-black text-slate-900 dark:text-white">${sp.city.toFixed(1)} Lt</p>
+                        </div>
+                        <div class="bg-white/75 dark:bg-cockpit-950/70 rounded-xl py-1.5 px-2">
+                            <p class="text-[11px] font-semibold text-slate-500">${isEn ? 'Combined' : 'Karma'}</p>
+                            <p class="text-sm font-black text-amber-500">${sp.combined.toFixed(1)} Lt</p>
+                        </div>
+                        <div class="bg-white/75 dark:bg-cockpit-950/70 rounded-xl py-1.5 px-2">
+                            <p class="text-[11px] font-semibold text-slate-500">${isEn ? 'Highway' : 'Şehir Dışı'}</p>
+                            <p class="text-sm font-black text-emerald-500">${sp.highway.toFixed(1)} Lt</p>
+                        </div>
+                    </div>
                 </div>`;
             }).join('');
         }
@@ -2460,20 +2473,20 @@
             fields.innerHTML = Object.entries(car.specs).map(([fuel, sp]) => {
                 const fName = fuelDisplayName(fuel);
                 return `
-                <div class="p-3 rounded-2xl bg-slate-100 dark:bg-white/[0.04] space-y-2">
+                <div class="p-3.5 rounded-2xl bg-slate-100 dark:bg-white/[0.04] space-y-2">
                     <p class="text-xs font-extrabold text-emerald-500">${isEn ? `${fName} Reference Values (Lt/100km)` : `${fName} Referans Değerleri (Lt/100km)`}</p>
                     <div class="grid grid-cols-3 gap-2">
                         <div>
-                            <label class="text-[11px] text-slate-500">${isEn ? 'City' : 'Şehir İçi'}</label>
-                            <input type="number" step="0.1" id="edit-${fuel}-city" value="${sp.city}" class="w-full bg-white dark:bg-cockpit-950 rounded-xl px-2.5 py-1.5 text-sm font-bold">
+                            <label class="text-xs font-semibold text-slate-500">${isEn ? 'City' : 'Şehir İçi'}</label>
+                            <input type="number" step="0.1" id="edit-${fuel}-city" value="${sp.city}" class="w-full bg-white dark:bg-cockpit-950 rounded-xl px-2.5 py-2 text-sm font-bold">
                         </div>
                         <div>
-                            <label class="text-[11px] text-slate-500">${isEn ? 'Combined' : 'Karma'}</label>
-                            <input type="number" step="0.1" id="edit-${fuel}-combined" value="${sp.combined}" class="w-full bg-white dark:bg-cockpit-950 rounded-xl px-2.5 py-1.5 text-sm font-bold">
+                            <label class="text-xs font-semibold text-slate-500">${isEn ? 'Combined' : 'Karma'}</label>
+                            <input type="number" step="0.1" id="edit-${fuel}-combined" value="${sp.combined}" class="w-full bg-white dark:bg-cockpit-950 rounded-xl px-2.5 py-2 text-sm font-bold">
                         </div>
                         <div>
-                            <label class="text-[11px] text-slate-500">${isEn ? 'Highway' : 'Şehir Dışı'}</label>
-                            <input type="number" step="0.1" id="edit-${fuel}-highway" value="${sp.highway}" class="w-full bg-white dark:bg-cockpit-950 rounded-xl px-2.5 py-1.5 text-sm font-bold">
+                            <label class="text-xs font-semibold text-slate-500">${isEn ? 'Highway' : 'Şehir Dışı'}</label>
+                            <input type="number" step="0.1" id="edit-${fuel}-highway" value="${sp.highway}" class="w-full bg-white dark:bg-cockpit-950 rounded-xl px-2.5 py-2 text-sm font-bold">
                         </div>
                     </div>
                 </div>`;
