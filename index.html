@@ -84,16 +84,16 @@
                 </div>
                 <div class="min-w-0">
                     <div class="flex items-center gap-1.5">
-                        <span class="font-black text-base tracking-tight text-slate-900 dark:text-white">DepoMetre</span>
-                        <button id="lang-toggle-btn" onclick="toggleLanguage()" title="Dil Değiştir / Switch Language" class="text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25">TR</button>
+                        <span class="font-black text-lg tracking-tight text-slate-900 dark:text-white">DepoMetre</span>
+                        <button id="lang-toggle-btn" onclick="toggleLanguage()" title="Dil Değiştir / Switch Language" class="text-xs font-extrabold px-2 py-0.5 rounded-md bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25">TR</button>
                     </div>
-                    <p id="header-subtitle" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Akaryakıt & Tüketim Takibi</p>
+                    <p id="header-subtitle" class="text-xs text-slate-500 dark:text-slate-400 truncate">Akaryakıt & Tüketim Takibi</p>
                 </div>
             </div>
 
             <div class="flex items-center gap-1.5 shrink-0">
-                <button onclick="openCarSelectorModal()" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white dark:bg-cockpit-900 border border-slate-200 dark:border-white/[0.08] text-xs font-bold text-slate-800 dark:text-slate-100 max-w-[155px]">
-                    <i data-lucide="car-front" class="w-3.5 h-3.5 text-emerald-500 shrink-0"></i>
+                <button onclick="openCarSelectorModal()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white dark:bg-cockpit-900 border border-slate-200 dark:border-white/[0.08] text-xs font-bold text-slate-800 dark:text-slate-100 max-w-[165px]">
+                    <i data-lucide="car-front" class="w-4 h-4 text-emerald-500 shrink-0"></i>
                     <span id="header-car-name" class="truncate">Fiat Egea 1.4</span>
                     <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
                 </button>
@@ -111,22 +111,22 @@
 
                 <!-- Çift Yakıt Filtre Seçici -->
                 <div id="dashboard-fuel-switcher" class="hidden bg-slate-200/70 dark:bg-cockpit-900 p-1 rounded-2xl grid grid-cols-2 gap-1 border border-slate-200/80 dark:border-white/[0.06]">
-                    <button id="dash-fuel-lpg" onclick="setDashboardFuel('LPG')" class="py-2 rounded-xl text-xs font-extrabold transition">LPG Tüketimi</button>
-                    <button id="dash-fuel-benzin" onclick="setDashboardFuel('Benzin')" class="py-2 rounded-xl text-xs font-extrabold transition">Benzin Tüketimi</button>
+                    <button id="dash-fuel-lpg" onclick="setDashboardFuel('LPG')" class="py-2.5 rounded-xl text-sm font-extrabold transition">LPG Tüketimi</button>
+                    <button id="dash-fuel-benzin" onclick="setDashboardFuel('Benzin')" class="py-2.5 rounded-xl text-sm font-extrabold transition">Benzin Tüketimi</button>
                 </div>
 
                 <!-- Ana Tüketim Kadranı -->
                 <div class="premium-card rounded-3xl p-5 relative overflow-hidden">
                     <div class="flex items-center justify-between mb-2">
-                        <span id="gauge-fuel-badge" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">LPG Ortalaması</span>
-                        <button onclick="openCustomizeModal()" class="flex items-center gap-1 text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-emerald-500 px-2 py-1 rounded-xl bg-slate-100 dark:bg-white/[0.04]">
+                        <span id="gauge-fuel-badge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">LPG Ortalaması</span>
+                        <button onclick="openCustomizeModal()" class="flex items-center gap-1.5 text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-emerald-500 px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-white/[0.04]">
                             <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
                             <span id="btn-customize-label">Özelleştir</span>
                         </button>
                     </div>
 
                     <div class="relative flex flex-col items-center justify-center pt-1 pb-2">
-                        <svg viewBox="0 0 240 135" class="w-full max-w-[270px] overflow-visible">
+                        <svg viewBox="0 0 240 135" class="w-full max-w-[275px] overflow-visible">
                             <defs>
                                 <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
                                     <stop offset="0%" stop-color="#10b981"/>
@@ -141,26 +141,26 @@
                             <!-- Kasa Tipine Göre Şık Araç Silüeti -->
                             <div id="hero-car-silhouette" class="w-36 h-11 mb-0.5 text-slate-800 dark:text-slate-100"></div>
                             <div class="flex items-baseline justify-center gap-1">
-                                <span id="hero-avg-lt" class="text-3xl font-black tracking-tight text-slate-900 dark:text-white">--</span>
-                                <span class="text-xs font-bold text-slate-500 dark:text-slate-400">Lt/100km</span>
+                                <span id="hero-avg-lt" class="text-4xl font-black tracking-tight text-slate-900 dark:text-white">--</span>
+                                <span class="text-sm font-bold text-slate-500 dark:text-slate-400">Lt/100km</span>
                             </div>
-                            <p id="hero-status-text" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mt-0.5">İlk yakıt kaydı bekleniyor</p>
+                            <p id="hero-status-text" class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-0.5">İlk yakıt kaydı bekleniyor</p>
                         </div>
                     </div>
 
                     <!-- 3 Alt Metrik -->
                     <div class="grid grid-cols-3 gap-2 pt-3 border-t border-slate-200/70 dark:border-white/[0.06] text-center">
                         <div class="bg-slate-100/80 dark:bg-white/[0.03] rounded-2xl p-2.5">
-                            <p id="lbl-cost-km" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">KM Maliyeti</p>
-                            <p id="hero-cost-km" class="text-sm font-black text-emerald-600 dark:text-emerald-400 mt-0.5">-- ₺</p>
+                            <p id="lbl-cost-km" class="text-xs font-semibold text-slate-500 dark:text-slate-400">KM Maliyeti</p>
+                            <p id="hero-cost-km" class="text-base font-black text-emerald-600 dark:text-emerald-400 mt-0.5">-- ₺</p>
                         </div>
                         <div class="bg-slate-100/80 dark:bg-white/[0.03] rounded-2xl p-2.5">
-                            <p id="lbl-total-km" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Toplam Yol</p>
-                            <p id="hero-total-km" class="text-sm font-black text-slate-900 dark:text-white mt-0.5">0 km</p>
+                            <p id="lbl-total-km" class="text-xs font-semibold text-slate-500 dark:text-slate-400">Toplam Yol</p>
+                            <p id="hero-total-km" class="text-base font-black text-slate-900 dark:text-white mt-0.5">0 km</p>
                         </div>
                         <div class="bg-slate-100/80 dark:bg-white/[0.03] rounded-2xl p-2.5">
-                            <p id="lbl-total-lt" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Toplam Yakıt</p>
-                            <p id="hero-total-lt" class="text-sm font-black text-slate-900 dark:text-white mt-0.5">0 Lt</p>
+                            <p id="lbl-total-lt" class="text-xs font-semibold text-slate-500 dark:text-slate-400">Toplam Yakıt</p>
+                            <p id="hero-total-lt" class="text-base font-black text-slate-900 dark:text-white mt-0.5">0 Lt</p>
                         </div>
                     </div>
                 </div>
@@ -170,13 +170,13 @@
                     <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-500 dark:text-emerald-400 flex items-center justify-center mx-auto">
                         <i data-lucide="gauge" class="w-6 h-6"></i>
                     </div>
-                    <h3 id="empty-title" class="text-base font-bold text-slate-900 dark:text-white">Henüz Yakıt Kaydı Yok</h3>
-                    <p id="empty-desc" class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Aracın için ilk akaryakıt alımını girerek ortalama tüketimini ve km başına maliyetini anında görebilirsin.</p>
+                    <h3 id="empty-title" class="text-lg font-bold text-slate-900 dark:text-white">Henüz Yakıt Kaydı Yok</h3>
+                    <p id="empty-desc" class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">Aracın için ilk akaryakıt alımını girerek ortalama tüketimini ve km başına maliyetini anında görebilirsin.</p>
                     <div class="space-y-2 pt-1">
-                        <button id="empty-add-btn" onclick="switchTab('add')" class="w-full py-3.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs rounded-2xl transition shadow-lg shadow-emerald-500/20">
+                        <button id="empty-add-btn" onclick="switchTab('add')" class="w-full py-3.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm rounded-2xl transition shadow-lg shadow-emerald-500/20">
                             + İlk Yakıt Fişini Ekle
                         </button>
-                        <button id="empty-demo-btn" onclick="loadDemoDataForPreview()" class="w-full py-2.5 bg-slate-100 dark:bg-white/[0.04] hover:bg-slate-200 dark:hover:bg-white/[0.08] text-slate-600 dark:text-slate-300 font-bold text-xs rounded-2xl transition">
+                        <button id="empty-demo-btn" onclick="loadDemoDataForPreview()" class="w-full py-3 bg-slate-100 dark:bg-white/[0.04] hover:bg-slate-200 dark:hover:bg-white/[0.08] text-slate-600 dark:text-slate-300 font-bold text-xs rounded-2xl transition">
                             Örnek Verilerle Nasıl Göründüğünü İncele
                         </button>
                     </div>
@@ -190,28 +190,28 @@
             <section id="tab-details" class="hidden space-y-4 tab-panel-anim">
                 <div class="flex items-center justify-between">
                     <div>
-                        <h2 id="details-title" class="text-lg font-black text-slate-900 dark:text-white">Tüketim Geçmişi</h2>
-                        <p id="details-subtitle" class="text-xs text-slate-500 dark:text-slate-400">Dolum bazlı grafik ve tüm kayıtlar</p>
+                        <h2 id="details-title" class="text-xl font-black text-slate-900 dark:text-white">Tüketim Geçmişi</h2>
+                        <p id="details-subtitle" class="text-sm text-slate-500 dark:text-slate-400">Dolum bazlı grafik ve tüm kayıtlar</p>
                     </div>
                     <div class="flex bg-slate-200/80 dark:bg-cockpit-900 p-1 rounded-xl border border-slate-200 dark:border-white/[0.06]">
-                        <button id="chart-mode-lt" onclick="setChartMode('lt')" class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-emerald-500 text-slate-950">Lt/100km</button>
-                        <button id="chart-mode-tl" onclick="setChartMode('tl')" class="px-2.5 py-1 rounded-lg text-xs font-bold text-slate-500">₺/km</button>
+                        <button id="chart-mode-lt" onclick="setChartMode('lt')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-emerald-500 text-slate-950">Lt/100km</button>
+                        <button id="chart-mode-tl" onclick="setChartMode('tl')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-500">₺/km</button>
                     </div>
                 </div>
 
                 <!-- Yakıt Filtresi -->
                 <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
-                    <button id="filter-ALL" onclick="setDetailsFilter('ALL')" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-500 text-slate-950">Tümü</button>
-                    <button id="filter-LPG" onclick="setDetailsFilter('LPG')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-cockpit-900 text-slate-500">LPG</button>
-                    <button id="filter-Benzin" onclick="setDetailsFilter('Benzin')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-cockpit-900 text-slate-500">Benzin</button>
-                    <button id="filter-Motorin" onclick="setDetailsFilter('Motorin')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-cockpit-900 text-slate-500">Motorin</button>
+                    <button id="filter-ALL" onclick="setDetailsFilter('ALL')" class="px-4 py-2 rounded-xl text-sm font-extrabold bg-emerald-500 text-slate-950">Tümü</button>
+                    <button id="filter-LPG" onclick="setDetailsFilter('LPG')" class="px-4 py-2 rounded-xl text-sm font-bold bg-white dark:bg-cockpit-900 text-slate-500">LPG</button>
+                    <button id="filter-Benzin" onclick="setDetailsFilter('Benzin')" class="px-4 py-2 rounded-xl text-sm font-bold bg-white dark:bg-cockpit-900 text-slate-500">Benzin</button>
+                    <button id="filter-Motorin" onclick="setDetailsFilter('Motorin')" class="px-4 py-2 rounded-xl text-sm font-bold bg-white dark:bg-cockpit-900 text-slate-500">Motorin</button>
                 </div>
 
                 <!-- Trend Çubuk Grafiği -->
                 <div class="premium-card rounded-3xl p-4">
                     <div class="flex items-center justify-between mb-3">
-                        <span id="details-trend-title" class="text-xs font-bold text-slate-500 dark:text-slate-400">Son Dolumlar Trendi</span>
-                        <span id="chart-avg-tag" class="text-xs font-extrabold text-emerald-500">Ort: --</span>
+                        <span id="details-trend-title" class="text-sm font-bold text-slate-500 dark:text-slate-400">Son Dolumlar Trendi</span>
+                        <span id="chart-avg-tag" class="text-sm font-extrabold text-emerald-500">Ort: --</span>
                     </div>
                     <div id="trend-chart-container" class="h-36 flex items-end justify-between gap-2 pt-4 pb-1 px-1"></div>
                 </div>
@@ -223,8 +223,8 @@
             <!-- ==================== SEKME 3: YENİ YAKIT EKLE ==================== -->
             <section id="tab-add" class="hidden space-y-4 tab-panel-anim">
                 <div>
-                    <h2 id="add-title" class="text-lg font-black text-slate-900 dark:text-white">Yeni Akaryakıt Fişi</h2>
-                    <p id="add-subtitle" class="text-xs text-slate-500 dark:text-slate-400">Fişin fotoğrafını çek veya değerleri hızlıca gir</p>
+                    <h2 id="add-title" class="text-xl font-black text-slate-900 dark:text-white">Yeni Akaryakıt Fişi</h2>
+                    <p id="add-subtitle" class="text-sm text-slate-500 dark:text-slate-400">Fişin fotoğrafını çek veya değerleri hızlıca gir</p>
                 </div>
 
                 <!-- AI Fiş Tarayıcı Kartı -->
@@ -235,76 +235,76 @@
                                 <i data-lucide="camera" class="w-5 h-5"></i>
                             </div>
                             <div>
-                                <p id="ai-card-title" class="text-sm font-extrabold text-slate-900 dark:text-white">Fiş Fotoğrafı Çek / Yükle</p>
+                                <p id="ai-card-title" class="text-base font-extrabold text-slate-900 dark:text-white">Fiş Fotoğrafı Çek / Yükle</p>
                                 <p id="ai-card-desc" class="text-xs text-slate-500 dark:text-slate-400">Tarih, litre, birim fiyat ve tutarı otomatik okur</p>
                             </div>
                         </div>
-                        <span id="ai-scan-badge" class="px-3 py-1.5 rounded-xl bg-emerald-500 text-slate-950 font-black text-xs shrink-0">AI Tara</span>
+                        <span id="ai-scan-badge" class="px-3.5 py-2 rounded-xl bg-emerald-500 text-slate-950 font-black text-xs shrink-0">AI Tara</span>
                     </label>
                     <input type="file" id="receipt-photo-input" accept="image/*" capture="environment" onchange="handleReceiptUpload(event)" class="hidden">
-                    <p id="ai-scan-status" class="hidden mt-2.5 text-xs font-bold text-emerald-500"></p>
+                    <p id="ai-scan-status" class="hidden mt-2.5 text-sm font-bold text-emerald-500"></p>
                 </div>
 
                 <!-- Manuel Fiş Formu -->
-                <form onsubmit="handleSaveEntry(event)" class="premium-card rounded-3xl p-4 space-y-3.5">
+                <form onsubmit="handleSaveEntry(event)" class="premium-card rounded-3xl p-4 space-y-4">
                     <div>
-                        <label id="lbl-form-fuel" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">Yakıt Türü</label>
+                        <label id="lbl-form-fuel" class="block text-sm font-bold text-slate-600 dark:text-slate-300 mb-1.5">Yakıt Türü</label>
                         <div class="grid grid-cols-3 gap-2">
-                            <button type="button" id="form-fuel-LPG" onclick="selectFormFuel('LPG')" class="py-2.5 rounded-2xl text-xs font-extrabold border border-emerald-500 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">LPG</button>
-                            <button type="button" id="form-fuel-Benzin" onclick="selectFormFuel('Benzin')" class="py-2.5 rounded-2xl text-xs font-bold border border-slate-200 dark:border-white/[0.08] bg-slate-100 dark:bg-cockpit-950 text-slate-500">Benzin</button>
-                            <button type="button" id="form-fuel-Motorin" onclick="selectFormFuel('Motorin')" class="py-2.5 rounded-2xl text-xs font-bold border border-slate-200 dark:border-white/[0.08] bg-slate-100 dark:bg-cockpit-950 text-slate-500">Motorin</button>
+                            <button type="button" id="form-fuel-LPG" onclick="selectFormFuel('LPG')" class="py-3 rounded-2xl text-sm font-extrabold border border-emerald-500 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">LPG</button>
+                            <button type="button" id="form-fuel-Benzin" onclick="selectFormFuel('Benzin')" class="py-3 rounded-2xl text-sm font-bold border border-slate-200 dark:border-white/[0.08] bg-slate-100 dark:bg-cockpit-950 text-slate-500">Benzin</button>
+                            <button type="button" id="form-fuel-Motorin" onclick="selectFormFuel('Motorin')" class="py-3 rounded-2xl text-sm font-bold border border-slate-200 dark:border-white/[0.08] bg-slate-100 dark:bg-cockpit-950 text-slate-500">Motorin</button>
                         </div>
                     </div>
 
                     <div class="grid grid-cols-2 gap-3">
                         <div class="min-w-0">
-                            <label id="lbl-form-date" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Tarih</label>
-                            <input type="date" id="entry-date" required class="w-full min-w-0 max-w-full bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-2.5 py-2.5 text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
+                            <label id="lbl-form-date" class="block text-sm font-bold text-slate-600 dark:text-slate-300 mb-1">Tarih</label>
+                            <input type="date" id="entry-date" required class="w-full min-w-0 max-w-full bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3 py-3 text-sm font-bold text-slate-900 dark:text-white">
                         </div>
                         <div class="min-w-0">
-                            <label id="lbl-form-unit-price" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Litre Fiyatı (₺)</label>
-                            <input type="number" step="0.01" id="entry-unit-price" oninput="recalcFromUnitOrLiters()" placeholder="27.10" required class="w-full min-w-0 bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3 py-2.5 text-sm font-bold text-slate-900 dark:text-white">
+                            <label id="lbl-form-unit-price" class="block text-sm font-bold text-slate-600 dark:text-slate-300 mb-1">Litre Fiyatı (₺)</label>
+                            <input type="number" step="0.01" id="entry-unit-price" oninput="recalcFromUnitOrLiters()" placeholder="27.10" required class="w-full min-w-0 bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3 py-3 text-base font-bold text-slate-900 dark:text-white">
                         </div>
                     </div>
 
                     <div class="grid grid-cols-2 gap-3">
                         <div>
-                            <label id="lbl-form-liters" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Alınan Litre (Lt)</label>
-                            <input type="number" step="0.01" id="entry-liters" oninput="recalcFromUnitOrLiters()" placeholder="34.50" required class="w-full bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3 py-2.5 text-sm font-bold text-slate-900 dark:text-white">
+                            <label id="lbl-form-liters" class="block text-sm font-bold text-slate-600 dark:text-slate-300 mb-1">Alınan Litre (Lt)</label>
+                            <input type="number" step="0.01" id="entry-liters" oninput="recalcFromUnitOrLiters()" placeholder="34.50" required class="w-full bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3 py-3 text-base font-bold text-slate-900 dark:text-white">
                         </div>
                         <div>
-                            <label id="lbl-form-total-tl" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Toplam Tutar (₺)</label>
-                            <input type="number" step="0.01" id="entry-total-tl" oninput="recalcFromTotal()" placeholder="934.95" required class="w-full bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3 py-2.5 text-sm font-bold text-slate-900 dark:text-white">
+                            <label id="lbl-form-total-tl" class="block text-sm font-bold text-slate-600 dark:text-slate-300 mb-1">Toplam Tutar (₺)</label>
+                            <input type="number" step="0.01" id="entry-total-tl" oninput="recalcFromTotal()" placeholder="934.95" required class="w-full bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3 py-3 text-base font-bold text-slate-900 dark:text-white">
                         </div>
                     </div>
 
                     <div>
-                        <div class="flex items-center justify-between mb-1">
-                            <label id="lbl-form-distance" class="text-xs font-bold text-slate-600 dark:text-slate-300">Mesafe Giriş Tipi</label>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label id="lbl-form-distance" class="text-sm font-bold text-slate-600 dark:text-slate-300">Mesafe Giriş Tipi</label>
                             <div class="flex gap-1 bg-slate-200/70 dark:bg-cockpit-950 p-0.5 rounded-xl">
-                                <button type="button" id="dist-mode-trip" onclick="setDistanceMode('trip')" class="px-2 py-1 rounded-lg text-[11px] font-extrabold bg-emerald-500 text-slate-950">Yapılan KM</button>
-                                <button type="button" id="dist-mode-odo" onclick="setDistanceMode('odo')" class="px-2 py-1 rounded-lg text-[11px] font-bold text-slate-500">Kadran KM</button>
+                                <button type="button" id="dist-mode-trip" onclick="setDistanceMode('trip')" class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-emerald-500 text-slate-950">Yapılan KM</button>
+                                <button type="button" id="dist-mode-odo" onclick="setDistanceMode('odo')" class="px-2.5 py-1 rounded-lg text-xs font-bold text-slate-500">Kadran KM</button>
                             </div>
                         </div>
-                        <input type="number" step="0.1" id="entry-distance" placeholder="Örn: 445 km" required class="w-full bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3 py-2.5 text-sm font-bold text-slate-900 dark:text-white">
+                        <input type="number" step="0.1" id="entry-distance" placeholder="Örn: 445 km" required class="w-full bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3 py-3 text-base font-bold text-slate-900 dark:text-white">
                     </div>
 
                     <div class="grid grid-cols-2 gap-3">
                         <div>
-                            <label id="lbl-form-condition" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Kullanım Koşulu</label>
-                            <select id="entry-condition" class="w-full bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3 py-2.5 text-sm font-bold text-slate-900 dark:text-white">
+                            <label id="lbl-form-condition" class="block text-sm font-bold text-slate-600 dark:text-slate-300 mb-1">Kullanım Koşulu</label>
+                            <select id="entry-condition" class="w-full bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3 py-3 text-sm font-bold text-slate-900 dark:text-white">
                                 <option id="opt-cond-combined" value="combined">Karma Sürüş</option>
                                 <option id="opt-cond-city" value="city">Şehir İçi</option>
                                 <option id="opt-cond-highway" value="highway">Şehir Dışı</option>
                             </select>
                         </div>
                         <div>
-                            <label id="lbl-form-note" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">İstasyon / Not</label>
-                            <input type="text" id="entry-note" placeholder="Örn: Opet / Shell" class="w-full bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3 py-2.5 text-sm font-bold text-slate-900 dark:text-white">
+                            <label id="lbl-form-note" class="block text-sm font-bold text-slate-600 dark:text-slate-300 mb-1">İstasyon / Not</label>
+                            <input type="text" id="entry-note" placeholder="Örn: Opet / Shell" class="w-full bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3 py-3 text-sm font-bold text-slate-900 dark:text-white">
                         </div>
                     </div>
 
-                    <button id="btn-form-submit" type="submit" class="w-full py-3.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm rounded-2xl transition shadow-lg shadow-emerald-500/20">
+                    <button id="btn-form-submit" type="submit" class="w-full py-4 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-base rounded-2xl transition shadow-lg shadow-emerald-500/20">
                         Kaydet ve Tüketimi Hesapla
                     </button>
                 </form>
@@ -313,8 +313,8 @@
             <!-- ==================== SEKME 4: TOPLULUK ==================== -->
             <section id="tab-community" class="hidden space-y-4 tab-panel-anim">
                 <div>
-                    <h2 id="community-title" class="text-lg font-black text-slate-900 dark:text-white">Topluluk Kıyaslaması</h2>
-                    <p id="community-subtitle" class="text-xs text-slate-500 dark:text-slate-400">Aynı motorlu araç sahipleriyle gerçek tüketim kıyaslaması</p>
+                    <h2 id="community-title" class="text-xl font-black text-slate-900 dark:text-white">Topluluk Kıyaslaması</h2>
+                    <p id="community-subtitle" class="text-sm text-slate-500 dark:text-slate-400">Aynı motorlu araç sahipleriyle gerçek tüketim kıyaslaması</p>
                 </div>
 
                 <!-- Topluluk Kıyaslama Kartı -->
@@ -322,30 +322,30 @@
                     <div class="flex items-center justify-between gap-2">
                         <div class="min-w-0">
                             <p id="comm-ref-label" class="text-xs font-bold text-slate-500 dark:text-slate-400">Aktif Araç Referansı</p>
-                            <h3 id="community-car-title" class="text-sm font-black text-slate-900 dark:text-white mt-0.5 truncate">Fiat Egea 1.4</h3>
+                            <h3 id="community-car-title" class="text-base font-black text-slate-900 dark:text-white mt-0.5 truncate">Fiat Egea 1.4</h3>
                         </div>
-                        <span id="comm-diff-chip" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-500 shrink-0">Veri Bekleniyor</span>
+                        <span id="comm-diff-chip" class="text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-500 shrink-0">Veri Bekleniyor</span>
                     </div>
 
                     <div class="grid grid-cols-3 gap-2 text-center">
-                        <div class="bg-slate-100 dark:bg-white/[0.03] rounded-2xl p-2.5">
-                            <p id="comm-lbl-user" class="text-[11px] font-semibold text-slate-500">Senin Ort.</p>
-                            <p id="comm-user-avg" class="text-sm font-black text-slate-900 dark:text-white mt-0.5">--</p>
+                        <div class="bg-slate-100 dark:bg-white/[0.03] rounded-2xl p-3">
+                            <p id="comm-lbl-user" class="text-xs font-semibold text-slate-500">Senin Ort.</p>
+                            <p id="comm-user-avg" class="text-base font-black text-slate-900 dark:text-white mt-0.5">--</p>
                         </div>
-                        <div class="bg-slate-100 dark:bg-white/[0.03] rounded-2xl p-2.5">
-                            <p id="comm-lbl-crowd" class="text-[11px] font-semibold text-slate-500">Topluluk</p>
-                            <p id="comm-crowd-avg" class="text-sm font-black text-sky-500 mt-0.5">--</p>
+                        <div class="bg-slate-100 dark:bg-white/[0.03] rounded-2xl p-3">
+                            <p id="comm-lbl-crowd" class="text-xs font-semibold text-slate-500">Topluluk</p>
+                            <p id="comm-crowd-avg" class="text-base font-black text-sky-500 mt-0.5">--</p>
                         </div>
-                        <div class="bg-slate-100 dark:bg-white/[0.03] rounded-2xl p-2.5">
-                            <p id="comm-lbl-factory" class="text-[11px] font-semibold text-slate-500">Fabrika</p>
-                            <p id="comm-factory-avg" class="text-sm font-black text-amber-500 mt-0.5">--</p>
+                        <div class="bg-slate-100 dark:bg-white/[0.03] rounded-2xl p-3">
+                            <p id="comm-lbl-factory" class="text-xs font-semibold text-slate-500">Fabrika</p>
+                            <p id="comm-factory-avg" class="text-base font-black text-amber-500 mt-0.5">--</p>
                         </div>
                     </div>
 
-                    <div class="bg-slate-100/80 dark:bg-white/[0.03] rounded-2xl p-3 flex items-center justify-between gap-2">
+                    <div class="bg-slate-100/80 dark:bg-white/[0.03] rounded-2xl p-3.5 flex items-center justify-between gap-2">
                         <div>
-                            <p id="comm-share-title" class="text-xs font-bold text-slate-800 dark:text-slate-200">Anonim Veri Katkısı</p>
-                            <p id="comm-share-desc" class="text-[11px] text-slate-500 dark:text-slate-400">Ortalama tüketimin topluluk havuzunu iyileştirir</p>
+                            <p id="comm-share-title" class="text-sm font-bold text-slate-800 dark:text-slate-200">Anonim Veri Katkısı</p>
+                            <p id="comm-share-desc" class="text-xs text-slate-500 dark:text-slate-400">Ortalama tüketimin topluluk havuzunu iyileştirir</p>
                         </div>
                         <input type="checkbox" id="anonymous-share-toggle" onchange="toggleAnonymousShare()" class="w-5 h-5 accent-emerald-500 rounded shrink-0">
                     </div>
@@ -356,20 +356,20 @@
             <section id="tab-garage" class="hidden space-y-4 tab-panel-anim">
                 <div class="flex items-center justify-between">
                     <div>
-                        <h2 id="garage-title" class="text-lg font-black text-slate-900 dark:text-white">Garajım</h2>
-                        <p id="garage-subtitle" class="text-xs text-slate-500 dark:text-slate-400">Araçlarını yönet, yeni araç ekle veya geçmişini gör</p>
+                        <h2 id="garage-title" class="text-xl font-black text-slate-900 dark:text-white">Garajım</h2>
+                        <p id="garage-subtitle" class="text-sm text-slate-500 dark:text-slate-400">Araçlarını yönet, yeni araç ekle veya geçmişini gör</p>
                     </div>
-                    <button id="garage-add-btn" onclick="openAddCarModal()" class="px-3.5 py-2 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs shadow-lg shadow-emerald-500/20">+ Araç Ekle</button>
+                    <button id="garage-add-btn" onclick="openAddCarModal()" class="px-4 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs shadow-lg shadow-emerald-500/20">+ Araç Ekle</button>
                 </div>
 
-                <div id="garage-cars-list" class="space-y-2.5"></div>
+                <div id="garage-cars-list" class="space-y-3"></div>
 
                 <!-- Seçili Aracın Dolum & Yolculuk Geçmişi -->
                 <div class="premium-card rounded-3xl p-4 space-y-3">
                     <div class="flex items-center justify-between">
                         <div>
-                            <h3 id="garage-history-title" class="text-sm font-black text-slate-900 dark:text-white">Araç Yakıt & Yol Geçmişi</h3>
-                            <p id="garage-history-car-sub" class="text-[11px] text-slate-500 dark:text-slate-400">Seçili aracın geçmiş dolum kayıtları</p>
+                            <h3 id="garage-history-title" class="text-base font-black text-slate-900 dark:text-white">Araç Yakıt & Yol Geçmişi</h3>
+                            <p id="garage-history-car-sub" class="text-xs text-slate-500 dark:text-slate-400">Seçili aracın geçmiş dolum kayıtları</p>
                         </div>
                         <button onclick="switchTab('details')" id="garage-all-history-btn" class="text-xs font-extrabold text-emerald-500 hover:underline">Tümünü Gör →</button>
                     </div>
@@ -382,25 +382,25 @@
         <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[460px] z-30 bg-white/95 dark:bg-cockpit-900/95 backdrop-blur-xl border-t border-slate-200/80 dark:border-white/[0.07] px-2 py-2 grid grid-cols-5 gap-0.5">
             <button id="nav-dashboard" onclick="switchTab('dashboard')" class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-emerald-500">
                 <i data-lucide="gauge" class="w-5 h-5"></i>
-                <span id="nav-lbl-dashboard" class="text-[11px] font-extrabold mt-1">Özet</span>
+                <span id="nav-lbl-dashboard" class="text-xs font-extrabold mt-1">Özet</span>
             </button>
             <button id="nav-details" onclick="switchTab('details')" class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-400">
                 <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
-                <span id="nav-lbl-details" class="text-[11px] font-bold mt-1">Detaylar</span>
+                <span id="nav-lbl-details" class="text-xs font-bold mt-1">Detaylar</span>
             </button>
             <button id="nav-add" onclick="switchTab('add')" class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-400">
-                <div class="w-8 h-8 -mt-3 rounded-2xl bg-emerald-500 text-slate-950 flex items-center justify-center shadow-lg shadow-emerald-500/30">
+                <div class="w-9 h-9 -mt-3 rounded-2xl bg-emerald-500 text-slate-950 flex items-center justify-center shadow-lg shadow-emerald-500/30">
                     <i data-lucide="plus" class="w-5 h-5 stroke-[2.75]"></i>
                 </div>
-                <span id="nav-lbl-add" class="text-[11px] font-extrabold mt-0.5">Ekle</span>
+                <span id="nav-lbl-add" class="text-xs font-extrabold mt-0.5">Ekle</span>
             </button>
             <button id="nav-community" onclick="switchTab('community')" class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-400">
                 <i data-lucide="users" class="w-5 h-5"></i>
-                <span id="nav-lbl-community" class="text-[11px] font-bold mt-1">Topluluk</span>
+                <span id="nav-lbl-community" class="text-xs font-bold mt-1">Topluluk</span>
             </button>
             <button id="nav-garage" onclick="switchTab('garage')" class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-400">
                 <i data-lucide="car-front" class="w-5 h-5"></i>
-                <span id="nav-lbl-garage" class="text-[11px] font-bold mt-1">Garajım</span>
+                <span id="nav-lbl-garage" class="text-xs font-bold mt-1">Garajım</span>
             </button>
         </nav>
 
@@ -707,7 +707,7 @@
 
     <script>
         const STORAGE_KEY = 'depometre_v4_clean_state';
-
+        const LEGACY_KEYS = ['depometre_v3_clean_state', 'depometre_v2_state', 'depometre_v1_state', 'depometre_state'];
         const DEFAULT_BASE_CAR = {
             id: 'car_base_1',
             brand: 'Fiat',
@@ -1117,31 +1117,38 @@
         let editingCarId = null;
 
         function loadState() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (raw) {
+            const defaultWidgets = {
+                last_fill: true,
+                general_stats: true,
+                factory_ref: true,
+                community_card: true,
+                monthly_budget: false
+            };
+            const allKeys = [STORAGE_KEY, ...LEGACY_KEYS];
+            for (const key of allKeys) {
+                try {
+                    const raw = localStorage.getItem(key);
+                    if (!raw) continue;
                     const parsed = JSON.parse(raw);
                     if (parsed && Array.isArray(parsed.cars) && parsed.cars.length > 0) {
-                        return {
+                        const migrated = {
                             theme: parsed.theme || 'dark',
                             lang: parsed.lang || 'tr',
-                            onboarded: !!parsed.onboarded,
+                            onboarded: parsed.onboarded !== undefined ? !!parsed.onboarded : true,
                             activeCarId: parsed.activeCarId || parsed.cars[0].id,
                             activeFuel: parsed.activeFuel || parsed.cars[0].fuels[0],
                             anonymousShare: parsed.anonymousShare !== undefined ? parsed.anonymousShare : true,
                             cars: parsed.cars,
                             entries: Array.isArray(parsed.entries) ? parsed.entries : [],
-                            visibleWidgets: parsed.visibleWidgets || {
-                                last_fill: true,
-                                general_stats: true,
-                                factory_ref: true,
-                                community_card: true,
-                                monthly_budget: false
-                            }
+                            visibleWidgets: { ...defaultWidgets, ...(parsed.visibleWidgets || {}) }
                         };
+                        if (key !== STORAGE_KEY) {
+                            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated)); } catch (e) {}
+                        }
+                        return migrated;
                     }
-                }
-            } catch (e) {}
+                } catch (e) {}
+            }
             return {
                 theme: 'dark',
                 lang: 'tr',
@@ -1151,13 +1158,7 @@
                 anonymousShare: true,
                 cars: [JSON.parse(JSON.stringify(DEFAULT_BASE_CAR))],
                 entries: [],
-                visibleWidgets: {
-                    last_fill: true,
-                    general_stats: true,
-                    factory_ref: true,
-                    community_card: true,
-                    monthly_budget: false
-                }
+                visibleWidgets: defaultWidgets
             };
         }
 
@@ -1575,25 +1576,95 @@
                 const last = entries[0];
                 const lLt100 = (last.liters / last.distanceKm) * 100;
                 cards.push(`
-                    <div class="premium-card rounded-3xl p-4 space-y-2">
+                    <div class="premium-card rounded-3xl p-4 space-y-2.5">
                         <div class="flex items-center justify-between">
-                            <span class="text-xs font-extrabold text-slate-900 dark:text-white">${isEn ? 'Last Refuel Summary' : 'Son Dolum Özeti'}</span>
-                            <span class="text-[11px] font-bold text-slate-400">${last.date}</span>
+                            <span class="text-sm font-extrabold text-slate-900 dark:text-white">${isEn ? 'Last Refuel Summary' : 'Son Dolum Özeti'}</span>
+                            <span class="text-xs font-bold text-slate-400">${last.date}</span>
                         </div>
                         <div class="grid grid-cols-3 gap-2 text-center pt-1">
-                            <div class="bg-slate-100 dark:bg-white/[0.03] rounded-2xl p-2">
-                                <p class="text-[11px] text-slate-500">${isEn ? 'Consumption' : 'Tüketim'}</p>
-                                <p class="text-sm font-black text-emerald-500">${lLt100.toFixed(1)} Lt</p>
+                            <div class="bg-slate-100 dark:bg-white/[0.03] rounded-2xl p-2.5">
+                                <p class="text-xs text-slate-500">${isEn ? 'Consumption' : 'Tüketim'}</p>
+                                <p class="text-base font-black text-emerald-500">${lLt100.toFixed(1)} Lt</p>
                             </div>
-                            <div class="bg-slate-100 dark:bg-white/[0.03] rounded-2xl p-2">
-                                <p class="text-[11px] text-slate-500">${isEn ? 'Distance' : 'Mesafe'}</p>
-                                <p class="text-sm font-black text-slate-900 dark:text-white">${last.distanceKm} km</p>
+                            <div class="bg-slate-100 dark:bg-white/[0.03] rounded-2xl p-2.5">
+                                <p class="text-xs text-slate-500">${isEn ? 'Distance' : 'Mesafe'}</p>
+                                <p class="text-base font-black text-slate-900 dark:text-white">${last.distanceKm} km</p>
                             </div>
-                            <div class="bg-slate-100 dark:bg-white/[0.03] rounded-2xl p-2">
-                                <p class="text-[11px] text-slate-500">${isEn ? 'Amount' : 'Tutar'}</p>
-                                <p class="text-sm font-black text-slate-900 dark:text-white">${Number(last.totalTl).toFixed(0)} ₺</p>
+                            <div class="bg-slate-100 dark:bg-white/[0.03] rounded-2xl p-2.5">
+                                <p class="text-xs text-slate-500">${isEn ? 'Amount' : 'Tutar'}</p>
+                                <p class="text-base font-black text-slate-900 dark:text-white">${Number(last.totalTl).toFixed(0)} ₺</p>
                             </div>
                         </div>
+                    </div>
+                `);
+            }
+
+            if (state.visibleWidgets.factory_ref && spec) {
+                cards.push(`
+                    <div class="premium-card rounded-3xl p-4 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-extrabold text-slate-900 dark:text-white">${isEn ? `Factory Reference (${fName})` : `Fabrika Referans Verisi (${fName})`}</span>
+                            <button onclick="openEditSpecsModal('${car.id}')" class="text-xs font-bold text-emerald-500 hover:underline">${isEn ? 'Edit' : 'Düzenle'}</button>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2 text-center">
+                            <div class="bg-slate-100 dark:bg-white/[0.03] rounded-2xl p-2.5">
+                                <p class="text-xs text-slate-500">${isEn ? 'City' : 'Şehir İçi'}</p>
+                                <p class="text-base font-black text-slate-900 dark:text-white">${spec.city.toFixed(1)} Lt</p>
+                            </div>
+                            <div class="bg-slate-100 dark:bg-white/[0.03] rounded-2xl p-2.5">
+                                <p class="text-xs text-slate-500">${isEn ? 'Combined' : 'Karma'}</p>
+                                <p class="text-base font-black text-amber-500">${spec.combined.toFixed(1)} Lt</p>
+                            </div>
+                            <div class="bg-slate-100 dark:bg-white/[0.03] rounded-2xl p-2.5">
+                                <p class="text-xs text-slate-500">${isEn ? 'Highway' : 'Şehir Dışı'}</p>
+                                <p class="text-base font-black text-emerald-500">${spec.highway.toFixed(1)} Lt</p>
+                            </div>
+                        </div>
+                    </div>
+                `);
+            }
+
+            if (state.visibleWidgets.general_stats && entries.length > 0) {
+                cards.push(`
+                    <div class="premium-card rounded-3xl p-4 flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-extrabold text-slate-900 dark:text-white">${isEn ? 'General Statistics' : 'Genel İstatistikler'}</p>
+                            <p class="text-xs text-slate-500">${isEn ? `${m.count} refuels recorded` : `${m.count} dolum kaydı`}</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-base font-black text-slate-900 dark:text-white">${m.totalTl.toLocaleString('tr-TR', { maximumFractionDigits: 0 })} ₺</p>
+                            <p class="text-xs text-slate-500">${isEn ? 'Total Fuel Expense' : 'Toplam Yakıt Harcaması'}</p>
+                        </div>
+                    </div>
+                `);
+            }
+
+            if (state.visibleWidgets.community_card && spec) {
+                const crowdAvg = Number((spec.combined * 1.04).toFixed(1));
+                cards.push(`
+                    <div onclick="switchTab('community')" class="premium-card rounded-3xl p-4 flex items-center justify-between cursor-pointer pressable">
+                        <div>
+                            <p class="text-sm font-extrabold text-slate-900 dark:text-white">${isEn ? 'Community Benchmark' : 'Topluluk Kıyaslaması'}</p>
+                            <p class="text-xs text-slate-500">${isEn ? `Crowd Avg: ${crowdAvg} Lt/100km` : `Topluluk Ort: ${crowdAvg} Lt/100km`}</p>
+                        </div>
+                        <span class="text-xs font-extrabold text-sky-500">${isEn ? 'Details →' : 'Detay →'}</span>
+                    </div>
+                `);
+            }
+
+            if (state.visibleWidgets.monthly_budget) {
+                const now = new Date();
+                const ym = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+                const monthTotal = getCarEntries(car.id, 'ALL')
+                    .filter(e => (e.date || '').startsWith(ym))
+                    .reduce((s, e) => s + Number(e.totalTl || 0), 0);
+                cards.push(`
+                    <div class="premium-card rounded-3xl p-4 flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-extrabold text-slate-900 dark:text-white">${isEn ? 'Monthly Fuel Budget' : 'Bu Ayki Yakıt Gideri'}</p>
+                            <p class="text-xs text-slate-500">${ym}</p>
+                        </div>
+                        <p class="text-base font-black text-emerald-500">${monthTotal.toLocaleString('tr-TR', { maximumFractionDigits: 0 })} ₺</p>
                     </div>
                 `);
             }
@@ -1738,27 +1809,27 @@
             const listBox = document.getElementById('entries-list-container');
             if (listBox) {
                 if (entries.length === 0) {
-                    listBox.innerHTML = `<div class="premium-card rounded-3xl p-6 text-center text-xs text-slate-500">${isEn ? 'No refuel records found for this filter.' : 'Bu filtreye ait dolum kaydı bulunamadı.'}</div>`;
+                    listBox.innerHTML = `<div class="premium-card rounded-3xl p-6 text-center text-sm text-slate-500">${isEn ? 'No refuel records found for this filter.' : 'Bu filtreye ait dolum kaydı bulunamadı.'}</div>`;
                 } else {
                     listBox.innerHTML = entries.map(e => {
                         const lt100 = (e.liters / e.distanceKm) * 100;
                         const tlKm = e.totalTl / e.distanceKm;
                         return `
-                            <div class="premium-card rounded-2xl p-3.5 flex items-center justify-between gap-2">
+                            <div class="premium-card rounded-2xl p-4 flex items-center justify-between gap-2">
                                 <div class="min-w-0">
                                     <div class="flex items-center gap-1.5">
-                                        <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-lg bg-emerald-500/15 text-emerald-500">${fuelDisplayName(e.fuel)}</span>
+                                        <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-lg bg-emerald-500/15 text-emerald-500">${fuelDisplayName(e.fuel)}</span>
                                         <span class="text-xs font-bold text-slate-500">${e.date}</span>
                                         ${e.note ? `<span class="text-xs text-slate-400 truncate">• ${e.note}</span>` : ''}
                                     </div>
-                                    <p class="text-xs font-bold text-slate-700 dark:text-slate-300 mt-1">${e.liters.toFixed(2)} Lt • ${e.distanceKm} km • ${Number(e.totalTl).toFixed(0)} ₺</p>
+                                    <p class="text-sm font-bold text-slate-700 dark:text-slate-300 mt-1">${e.liters.toFixed(2)} Lt • ${e.distanceKm} km • ${Number(e.totalTl).toFixed(0)} ₺</p>
                                 </div>
                                 <div class="flex items-center gap-2 shrink-0">
                                     <div class="text-right">
-                                        <p class="text-sm font-black text-slate-900 dark:text-white">${lt100.toFixed(1)} Lt</p>
-                                        <p class="text-[11px] font-bold text-emerald-500">${tlKm.toFixed(2)} ₺/km</p>
+                                        <p class="text-base font-black text-slate-900 dark:text-white">${lt100.toFixed(1)} Lt</p>
+                                        <p class="text-xs font-bold text-emerald-500">${tlKm.toFixed(2)} ₺/km</p>
                                     </div>
-                                    <button onclick="deleteEntry('${e.id}')" class="w-8 h-8 rounded-xl bg-rose-500/10 text-rose-500 flex items-center justify-center">
+                                    <button onclick="deleteEntry('${e.id}')" class="w-9 h-9 rounded-xl bg-rose-500/10 text-rose-500 flex items-center justify-center">
                                         <i data-lucide="trash-2" class="w-4 h-4"></i>
                                     </button>
                                 </div>
@@ -1829,29 +1900,29 @@
                                     <div class="w-16 h-9 shrink-0 text-slate-700 dark:text-slate-200">${getCarSilhouetteSVG(car.bodyType || 'sedan')}</div>
                                     <div class="min-w-0">
                                         <div class="flex items-center gap-1.5">
-                                            <h3 class="text-sm font-black text-slate-900 dark:text-white truncate">${car.brand} ${car.model}</h3>
-                                            ${isActive ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-500 text-slate-950 shrink-0">${isEn ? 'Active' : 'Aktif'}</span>` : ''}
+                                            <h3 class="text-base font-black text-slate-900 dark:text-white truncate">${car.brand} ${car.model}</h3>
+                                            ${isActive ? `<span class="text-xs font-extrabold px-2 py-0.5 rounded-full bg-emerald-500 text-slate-950 shrink-0">${isEn ? 'Active' : 'Aktif'}</span>` : ''}
                                         </div>
                                         <p class="text-xs text-slate-500">${car.year} • ${fuelsTxt}</p>
                                     </div>
                                 </div>
                                 <div class="flex items-center gap-1.5 shrink-0">
-                                    <button onclick="openEditSpecsModal('${car.id}')" class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-white/[0.06] text-xs font-bold text-slate-600 dark:text-slate-300">${isEn ? 'Specs' : 'Veri'}</button>
-                                    ${state.cars.length > 1 ? `<button onclick="deleteCar('${car.id}')" class="w-8 h-8 rounded-xl bg-rose-500/10 text-rose-500 flex items-center justify-center"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>` : ''}
+                                    <button onclick="openEditSpecsModal('${car.id}')" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-white/[0.06] text-xs font-bold text-slate-600 dark:text-slate-300">${isEn ? 'Specs' : 'Veri'}</button>
+                                    ${state.cars.length > 1 ? `<button onclick="deleteCar('${car.id}')" class="w-9 h-9 rounded-xl bg-rose-500/10 text-rose-500 flex items-center justify-center"><i data-lucide="trash-2" class="w-4 h-4"></i></button>` : ''}
                                 </div>
                             </div>
                             <div class="grid grid-cols-3 gap-2 pt-2 border-t border-slate-200/70 dark:border-white/[0.06] text-center">
-                                <div class="bg-slate-100/80 dark:bg-white/[0.03] rounded-xl p-2">
-                                    <p class="text-[10px] text-slate-500">${isEn ? 'Total KM' : 'Toplam Yol'}</p>
-                                    <p class="text-xs font-black text-slate-900 dark:text-white">${Math.round(m.totalKm).toLocaleString('tr-TR')} km</p>
+                                <div class="bg-slate-100/80 dark:bg-white/[0.03] rounded-xl p-2.5">
+                                    <p class="text-xs text-slate-500">${isEn ? 'Total KM' : 'Toplam Yol'}</p>
+                                    <p class="text-sm font-black text-slate-900 dark:text-white">${Math.round(m.totalKm).toLocaleString('tr-TR')} km</p>
                                 </div>
-                                <div class="bg-slate-100/80 dark:bg-white/[0.03] rounded-xl p-2">
-                                    <p class="text-[10px] text-slate-500">${isEn ? 'Total Spent' : 'Toplam Harcama'}</p>
-                                    <p class="text-xs font-black text-emerald-500">${Math.round(m.totalTl).toLocaleString('tr-TR')} ₺</p>
+                                <div class="bg-slate-100/80 dark:bg-white/[0.03] rounded-xl p-2.5">
+                                    <p class="text-xs text-slate-500">${isEn ? 'Total Spent' : 'Toplam Harcama'}</p>
+                                    <p class="text-sm font-black text-emerald-500">${Math.round(m.totalTl).toLocaleString('tr-TR')} ₺</p>
                                 </div>
-                                <div class="bg-slate-100/80 dark:bg-white/[0.03] rounded-xl p-2">
-                                    <p class="text-[10px] text-slate-500">${isEn ? 'Refuels' : 'Kayıt Sayısı'}</p>
-                                    <p class="text-xs font-black text-slate-900 dark:text-white">${m.count}</p>
+                                <div class="bg-slate-100/80 dark:bg-white/[0.03] rounded-xl p-2.5">
+                                    <p class="text-xs text-slate-500">${isEn ? 'Refuels' : 'Kayıt Sayısı'}</p>
+                                    <p class="text-sm font-black text-slate-900 dark:text-white">${m.count}</p>
                                 </div>
                             </div>
                         </div>
