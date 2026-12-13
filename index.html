@@ -34,19 +34,33 @@
         * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
         body { font-family: 'Inter', sans-serif; overscroll-behavior-y: none; padding-top: env(safe-area-inset-top); }
         input[type="date"] {
-            display: block;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             width: 100%;
             min-width: 0;
             max-width: 100%;
             height: 46px;
-            line-height: 1.2;
-            text-align: left;
+            line-height: 46px;
+            text-align: center;
             -webkit-appearance: none;
             appearance: none;
         }
         input[type="date"]::-webkit-date-and-time-value {
-            text-align: left;
-            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            text-align: center;
+            margin: 0 auto;
+            padding: 0;
+        }
+        input[type="date"]::-webkit-datetime-edit {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            text-align: center;
             padding: 0;
         }
         .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -281,7 +295,7 @@
                     <div class="grid grid-cols-2 gap-2.5 items-end">
                         <div class="min-w-0">
                             <label id="lbl-form-date" class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">Tarih</label>
-                            <input type="date" id="entry-date" required class="w-full min-w-0 max-w-full h-[46px] bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3 text-sm font-bold text-slate-900 dark:text-white">
+                            <input type="date" id="entry-date" required class="w-full min-w-0 max-w-full h-[46px] bg-slate-100 dark:bg-cockpit-950 border border-slate-200 dark:border-white/[0.08] rounded-2xl px-2 text-center text-sm font-bold text-slate-900 dark:text-white">
                         </div>
                         <div class="min-w-0">
                             <label id="lbl-form-unit-price" class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">Litre Fiyatı (₺)</label>
